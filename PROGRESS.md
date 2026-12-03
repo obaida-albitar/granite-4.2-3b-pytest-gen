@@ -26,7 +26,7 @@
   - Clean initial Git commit on `main`
 
 ### Phase 1: Curate & Verify Dataset + Measure Gold Ceiling
-- **Status:** `[ ]`
+- **Status:** `[x]`
 - **Where / Time / Cost:** Local 8-core CPU | ~3–5 min | `0.00` Colab units
 - **Commands:**
   ```bash
@@ -112,7 +112,7 @@
 | :--- | :--- | :--- | ---: | ---: | ---: | :---: | :--- |
 | Baseline Quota | 2026-12-03 | — | `200.00` | `200.00` | `0.00` | `0` | Initial monthly Google AI Pro balance |
 | Phase 0 (Setup & Tests) | 2026-12-03 | Local CPU | `200.00` | `200.00` | `0.00` | `0` | Resumability upgrades, unit/sandbox tests, Git init |
-| Phase 1 (Dataset & Gold) | — | Local 8-core CPU | — | — | `0.00` | `0` | Pending |
+| Phase 1 (Dataset & Gold) | 2026-12-03 | Local 8-core CPU | `200.00` | `200.00` | `0.00` | `0` | Curated 2,000/150/150 splits + `reference_gold` eval |
 | Phase 2 (Smoke Test) | — | Colab `L4` | — | — | — | — | Pending |
 | Phase 3 (`baseline` + `baseline-thinking`) | — | Colab `L4` | — | — | — | — | Pending |
 | Phase 4 (`train` / `resume-train`) | — | Colab `L4` | — | — | — | — | Pending |
@@ -123,14 +123,14 @@
 ## Experiment & Metrics Log
 
 ### Dataset Summary (`data/processed/dataset_summary.json`)
-- **Train / Val / Test Counts:** Pending Phase 1 (`target: 2,000 / 150 / 150`)
-- **Avg Train / Test Line Coverage:** Pending Phase 1 (`target: >= 85.0%`)
+- **Train / Val / Test Counts:** `2,000 / 150 / 150`
+- **Avg Train / Test Line Coverage:** `99.62% / 99.72%`
 - **AST Duplicates:** `0`
 
 ### Benchmark Comparison
 | Model / Run | Syntax Valid | Pass Rate | Line Cov (All) | Branch Cov (All) | Mutation Kill (All) | Avg Latency | Avg Tokens |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `reference_gold` | — | — | — | — | — | — | — |
+| `reference_gold` | 100.0% | 100.0% | 99.7% | 98.4% | 74.6% | — | — |
 | `base_zeroshot` | — | — | — | — | — | — | — |
 | `base_fewshot` | — | — | — | — | — | — | — |
 | `base_thinking` | — | — | — | — | — | — | — |
@@ -156,4 +156,4 @@ Run these checks at the start of any new conversation before continuing:
    - Phase 2 complete -> `results/smoke_preds.jsonl`
    - Phase 3 complete -> `results/base_{zeroshot,fewshot,thinking}.jsonl` and `results/base_*_metrics.json`
    - Phase 4 complete -> `outputs/granite-4.2-3b-pytest-lora/final_adapter/`, `training_metrics.json`, `training_loss_curve.png`, `results/finetuned_lora.jsonl`
-4. **Execute the next unchecked phase** (or `./scripts/run_on_colab.sh resume-train` if Phase 4 training was interrupted mid-run; `--resume` flags automatically skip completed IDs).
+4. **Execute the next unchecked phase — Phase 2 (`./scripts/run_on_colab.sh smoke`)** (or `./scripts/run_on_colab.sh resume-train` if Phase 4 training was interrupted mid-run; `--resume` flags automatically skip completed IDs).

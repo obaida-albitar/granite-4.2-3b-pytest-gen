@@ -1,0 +1,27 @@
+{
+  "source_dataset": "KodCode/KodCode-V1",
+  "train_count": 2000,
+  "val_count": 150,
+  "test_count": 150,
+  "avg_train_line_coverage": 99.62,
+  "avg_test_line_coverage": 99.72,
+  "subset_distribution_test": {
+    "Taco": 14,
+    "Algorithm": 13,
+    "Data_Structure": 18,
+    "Filter": 20,
+    "Prefill": 21,
+    "Docs": 13,
+    "Leetcode": 27,
+    "Apps": 24
+  },
+  "reject_reasons": {
+    "not_pytest_module_import": 895,
+    "unsafe_or_thirdparty_solution": 567,
+    "unsafe_or_thirdparty_test": 47,
+    "low_coverage": 30,
+    "too_few_tests": 136,
+    "too_long": 9,
+    "pytest_failed": 57
+  }
+}

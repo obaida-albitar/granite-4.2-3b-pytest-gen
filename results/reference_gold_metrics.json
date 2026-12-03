@@ -1,0 +1,3019 @@
+{
+  "summary": {
+    "run_name": "reference_gold",
+    "num_examples": 150,
+    "syntax_valid_pct": 100.0,
+    "imports_solution_pct": 100.0,
+    "pass_rate_pct": 100.0,
+    "line_coverage_pct": 99.72,
+    "branch_coverage_pct": 98.39,
+    "line_coverage_passing_pct": 99.72,
+    "mutation_score_e2e_pct": 74.61,
+    "mutation_score_passing_pct": 85.12,
+    "avg_test_functions": 6.13,
+    "avg_latency_sec": null,
+    "avg_generated_tokens": null
+  },
+  "examples": [
+    {
+      "id": "kodcode_0b552ed2a7b1",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 4,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_cabeb330ad14",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 14,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_f517cb5590b4",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 11,
+        "num_assertions": 12,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 3,
+        "mutation_score": 60.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_caaa21fe0de6",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_8c4c74f31767",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 12,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_ddd5a29e1aaf",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_d74d59af783a",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 2,
+        "mutation_score": 66.67,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_b1576f8929b5",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_9a459a54a196",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 3,
+        "num_assertions": 16,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 4,
+        "mutants_killed": 4,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_8be0fc2044d0",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_363f16bddcfa",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_c4a5c25ee014",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 9,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 2,
+        "mutation_score": 66.67,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_d13c8b07d59b",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 10,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 3,
+        "mutation_score": 60.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_fe12e0337c2e",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_f22f746ed098",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_cb8c350f9aa6",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 4,
+        "mutants_killed": 4,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_180b7133b673",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 11,
+        "num_assertions": 20,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_a78e479c62fa",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 92.86,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_35aff9359c90",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_a435cf7a7b8a",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_37de1676a951",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 3,
+        "num_assertions": 20,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_0f73fd2ecc8e",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_3e467f109497",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 22,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_fb5552ff5ebf",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 9,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 87.5,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_fc223f0f552f",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_dd15b253df75",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 4,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 96.77,
+        "branch_coverage": 96.77,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_82190375d17e",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_6ea07298dc4b",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 10,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_1f03e4fd9f16",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_b65501900712",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_bca8d7de90e1",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_17ce2df37e4b",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 3,
+        "num_assertions": 18,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 91.67,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_8be8997c0774",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 3,
+        "mutation_score": 60.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_825b7d0bddf2",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_6e3120be0b72",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_ec99ec73ced4",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 2,
+        "mutation_score": 40.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_75ffe5c2d6b5",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 10,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_69e0c9451189",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 4,
+        "mutants_killed": 2,
+        "mutation_score": 50.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_b1de2bd619ba",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 10,
+        "num_assertions": 10,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_560f4f683340",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 90.0,
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_eac23ec0e960",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_a5a5e87e7a7d",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_39c2736b9df1",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_057b6035b546",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_30a25e0354d3",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 3,
+        "num_assertions": 3,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_4fd05c3dbb7f",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_4a38985007cc",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 4,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_1269f360383d",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_3f1e1886e663",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_d94da95213ad",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_99092c381270",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 13,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_4a80e0474eff",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_dbeb55b661dd",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 87.5,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_751d1c49e86e",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_be1105b05dc0",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 12,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_9e1b3b5a85a2",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_fb44608d4e9f",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 2,
+        "mutation_score": 66.67,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_0dc432422b69",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 95.83,
+        "branch_coverage": 95.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_be61f3ea896a",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 3,
+        "mutation_score": 60.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_d768896de9b9",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_4fdf6b74e387",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 15,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_87f22c782a5c",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_4c30b9e2bba8",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_aed8c3e119d9",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 19,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 96.43,
+        "branch_coverage": 94.44,
+        "mutants_total": 5,
+        "mutants_killed": 3,
+        "mutation_score": 60.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_c16fd2271678",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 9,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_4bc5b3840acd",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 3,
+        "mutation_score": 60.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_4140a8ee4209",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 10,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_6fa78b147b1b",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 17,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 4,
+        "mutants_killed": 4,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_9d1011c87ed1",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_fdc3da161e4d",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_56fe918c5857",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_a05e5ea7969a",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 11,
+        "num_assertions": 13,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_87bac4e52ec7",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 17,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 88.89,
+        "branch_coverage": 83.33,
+        "mutants_total": 5,
+        "mutants_killed": 3,
+        "mutation_score": 60.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_3e95839a71af",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 14,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_57cf2fb7d259",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_84928f61e897",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_588ae2b679ea",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 1,
+        "mutation_score": 50.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_a487dd9b7455",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_8ced8ec85e4e",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_e38161c2df00",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_8015f4791cfd",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 3,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_0377c81f1fe9",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 15,
+        "num_assertions": 40,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_39e0193988f7",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 10,
+        "num_assertions": 10,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_2616e7eb5e2b",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 4,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_d7912f5da5f8",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 9,
+        "num_assertions": 9,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_b14b4d3f5b92",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 87.5,
+        "mutants_total": 5,
+        "mutants_killed": 3,
+        "mutation_score": 60.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_2f79c7a78f06",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 2,
+        "mutation_score": 66.67,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_5cc3ef079553",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 15,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_99c8dab503f6",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_1c3d3cd464d8",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_e1d64c479c77",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_2bf7c243cb6e",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_ab8ec573e9d8",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 9,
+        "num_assertions": 9,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_60cd9f6d1db9",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 12,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_fb804bbdfbd9",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 3,
+        "mutation_score": 60.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_6c0a4131ddd5",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_e754b0f7f483",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_5b26cedfd49f",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_31319d98a366",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 15,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 92.86,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_ef962c5ff68d",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_d70afe703f21",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_2544150183ac",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 9,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_69f4dbb4c10f",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_fe6a44e6d63e",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_f8d460344a92",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 14,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_c9b7b703103e",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 3,
+        "mutation_score": 60.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_925b39dfd7ef",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_c55b7b0527c4",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 3,
+        "num_assertions": 14,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_930dd369749b",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 94.44,
+        "branch_coverage": 87.5,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_218b52029e7a",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 14,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_767a0ed8206e",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 12,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 3,
+        "mutation_score": 60.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_04eb1363d631",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 16,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 87.5,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_dca49a3e44d7",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_382e3daa7267",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 3,
+        "num_assertions": 11,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_c5cbc0eef01a",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 9,
+        "num_assertions": 9,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_f6079022ffd1",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 3,
+        "mutation_score": 60.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_7b49d254b1c0",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 10,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 92.86,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_ddd4e2cdcce4",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 11,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 87.5,
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_f91fd7415327",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 16,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_f025591ca050",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_f72965fbbda7",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 14,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 4,
+        "mutants_killed": 4,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_5cbaeca0efca",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_618be4b0666d",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_60ea827b502f",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 2,
+        "mutation_score": 66.67,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_79f670e57710",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 90.0,
+        "branch_coverage": 50.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_6b5d540c8f2d",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 1,
+        "mutation_score": 20.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_8f92ea1ec1d6",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 90.91,
+        "mutants_total": 4,
+        "mutants_killed": 4,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_3d11567173b4",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 3,
+        "num_assertions": 10,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 98.28,
+        "branch_coverage": 87.5,
+        "mutants_total": 5,
+        "mutants_killed": 2,
+        "mutation_score": 40.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_b5d6e3fe3879",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_eb7141bee758",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_0fc78c907501",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 3,
+        "num_assertions": 9,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_05ae410bce49",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 3,
+        "num_assertions": 9,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_314328a13183",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 4,
+        "mutants_killed": 4,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_407e7df0d1c8",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_2993062477cd",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 3,
+        "mutation_score": 60.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_5a4804d55ac2",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 9,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_2de7f525cad1",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_c1e4cfc9e6d2",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_acd870f3dc2f",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 4,
+        "mutants_killed": 2,
+        "mutation_score": 50.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_8d2c3ffe2c52",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_e51fe3d2b91e",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_c3fc6253244d",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 9,
+        "num_assertions": 9,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_a76e652559b7",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_c3cb0dedd8c7",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 10,
+        "num_assertions": 10,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_12c92ea2172e",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 22,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_44f563e2bde1",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_f05b6dba6ba5",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 16,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 96.67,
+        "branch_coverage": 87.5,
+        "mutants_total": 4,
+        "mutants_killed": 3,
+        "mutation_score": 75.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_4c3ce70564a1",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_bced933e79c9",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_a9619398c105",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 87.5,
+        "mutants_total": 3,
+        "mutants_killed": 1,
+        "mutation_score": 33.33,
+        "error_summary": "",
+        "extra": {}
+      }
+    }
+  ]
+}
