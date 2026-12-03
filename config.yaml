@@ -1,0 +1,68 @@
+# Central configuration for Granite 4.2 3B Pytest Unit Test Generator fine-tuning
+
+project:
+  name: "granite-4.2-3b-pytest-gen"
+  seed: 42
+
+model:
+  base_model_id: "ibm-granite/granite-4.2-3b"
+  # Replace <your-hf-username> before pushing to Hugging Face Hub
+  hub_model_id: "obaida-albitar/granite-4.2-3b-pytest-gen"
+  # Train in non-thinking mode for fast, direct runnable pytest output in CI/IDEs
+  train_enable_thinking: false
+  max_seq_length: 2048
+
+dataset:
+  source_dataset: "KodCode/KodCode-V1"
+  source_split: "train"
+  # Target sizes after execution + coverage verification
+  train_size: 2000
+  val_size: 150
+  test_size: 150
+  # Verification gates (only high-quality, executable pytest suites enter our dataset)
+  min_line_coverage: 85.0
+  min_test_functions: 3
+  max_solution_chars: 3500
+  max_test_chars: 4500
+  pytest_timeout_sec: 5
+  # Output paths
+  processed_dir: "data/processed"
+  train_file: "data/processed/train.jsonl"
+  val_file: "data/processed/val.jsonl"
+  test_file: "data/processed/test.jsonl"
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: "none"
+  # Targets all linear projection layers across GraniteForCausalLM
+  target_modules: "all-linear"
+
+training:
+  output_dir: "outputs/granite-4.2-3b-pytest-lora"
+  num_train_epochs: 2
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 4  # Effective batch size = 16
+  learning_rate: 2.0e-4
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  logging_steps: 10
+  eval_steps: 50
+  save_steps: 50
+  save_total_limit: 2
+  gradient_checkpointing: true
+  use_4bit_qlora: true
+
+generation:
+  max_new_tokens: 1024
+  temperature: 0.0  # Greedy deterministic decoding for reproducible benchmarks
+  batch_size: 4
+
+evaluation:
+  results_dir: "results"
+  pytest_timeout_sec: 5
+  max_mutants_per_problem: 5

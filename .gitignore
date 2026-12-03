@@ -1,0 +1,23 @@
+# Python / virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+coverage.json
+
+# Data & artifacts (regenerable / large)
+data/raw/
+data/processed/*.jsonl
+outputs/
+results/*.jsonl
+
+# Secrets / credentials
+.env
+*.token
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
