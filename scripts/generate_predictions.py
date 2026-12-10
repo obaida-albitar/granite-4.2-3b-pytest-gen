@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import numbers
 import os
 import time
 from pathlib import Path
@@ -101,6 +103,96 @@ def _sanitize_existing_jsonl(output_path: Path) -> None:
             fh.flush()
 
 
+def build_generation_kwargs(
+    model: Any,
+    tokenizer: Any,
+    max_new_tokens: int,
+    repetition_penalty: float = 1.0,
+) -> dict[str, Any]:
+    """Build `model.generate` kwargs with merged EOS IDs and optional repetition penalty."""
+    penalty = float(repetition_penalty)
+    if not math.isfinite(penalty) or penalty <= 0:
+        raise ValueError(f"repetition_penalty must be > 0, got {repetition_penalty}")
+
+    kwargs: dict[str, Any] = {
+        "max_new_tokens": int(max_new_tokens),
+        "do_sample": False,
+        "pad_token_id": getattr(tokenizer, "pad_token_id", None),
+    }
+    if penalty != 1.0:
+        kwargs["repetition_penalty"] = penalty
+
+    model_eos = getattr(getattr(model, "generation_config", None), "eos_token_id", None)
+    tok_eos = getattr(tokenizer, "eos_token_id", None)
+
+    merged_eos: list[int] = []
+    seen_eos: set[int] = set()
+    for source in (model_eos, tok_eos):
+        if source is None or isinstance(source, bool):
+            continue
+        if isinstance(source, numbers.Integral):
+            items: list[Any] = [int(source)]
+        elif getattr(source, "ndim", None) == 0 and callable(getattr(source, "item", None)):
+            scalar = source.item()
+            items = [] if scalar is None or isinstance(scalar, bool) else [int(scalar)]
+        else:
+            try:
+                items = list(source)
+            except TypeError:
+                if callable(getattr(source, "item", None)):
+                    scalar = source.item()
+                    items = [] if scalar is None or isinstance(scalar, bool) else [int(scalar)]
+                else:
+                    items = [int(source)]
+        for tok_id in items:
+            if tok_id is None or isinstance(tok_id, bool):
+                continue
+            if callable(getattr(tok_id, "item", None)) and getattr(tok_id, "ndim", 0) == 0:
+                scalar_item = tok_id.item()
+                if scalar_item is None or isinstance(scalar_item, bool):
+                    continue
+                int_id = int(scalar_item)
+            else:
+                int_id = int(tok_id)
+            if int_id not in seen_eos:
+                seen_eos.add(int_id)
+                merged_eos.append(int_id)
+
+    if len(merged_eos) == 1:
+        kwargs["eos_token_id"] = merged_eos[0]
+    elif len(merged_eos) > 1:
+        kwargs["eos_token_id"] = merged_eos
+
+    return kwargs
+
+
+def decode_generated_tokens(
+    tokenizer: Any,
+    gen_tokens: Any,
+    enable_thinking: bool = False,
+) -> str:
+    """Decode generated token IDs while preserving `<think>` / `</think>` delimiters."""
+    _ = enable_thinking
+    try:
+        text = tokenizer.decode(gen_tokens, skip_special_tokens=False)
+    except TypeError:
+        text = tokenizer.decode(gen_tokens)
+
+    special_tokens = getattr(tokenizer, "all_special_tokens", []) or []
+    non_thinking_specials = sorted(
+        (
+            tok
+            for tok in special_tokens
+            if isinstance(tok, str) and tok and tok.lower() not in {"<think>", "</think>"}
+        ),
+        key=len,
+        reverse=True,
+    )
+    for tok in non_thinking_specials:
+        text = text.replace(tok, "")
+    return text
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Generate pytest predictions on test.jsonl using base or LoRA Granite 4.2 3B."
@@ -141,6 +233,12 @@ def main() -> None:
         help="Override generation.max_new_tokens from config.yaml.",
     )
     parser.add_argument(
+        "--repetition-penalty",
+        type=float,
+        default=None,
+        help="Override generation.repetition_penalty from config.yaml.",
+    )
+    parser.add_argument(
         "--limit",
         type=int,
         default=None,
@@ -165,6 +263,15 @@ def main() -> None:
     if args.enable_thinking and args.max_new_tokens is None:
         # Allow headroom for thinking tokens plus the pytest code
         max_new_tokens = max(max_new_tokens, 2048)
+    repetition_penalty = (
+        args.repetition_penalty
+        if args.repetition_penalty is not None
+        else float(gen_cfg.get("repetition_penalty", 1.0))
+    )
+    if not math.isfinite(repetition_penalty) or repetition_penalty <= 0:
+        raise ValueError(
+            f"repetition_penalty must be > 0, got {repetition_penalty}"
+        )
 
     test_records = load_jsonl(Path(cfg["dataset"]["test_file"]))
     if args.limit is not None:
@@ -197,7 +304,8 @@ def main() -> None:
 
     print(
         f"Loading {model_id} | adapter={args.adapter_dir} | "
-        f"few_shot={args.few_shot} | thinking={args.enable_thinking}"
+        f"few_shot={args.few_shot} | thinking={args.enable_thinking} | "
+        f"repetition_penalty={repetition_penalty}"
     )
 
     tokenizer_source = str(args.adapter_dir) if args.adapter_dir else model_id
@@ -241,6 +349,12 @@ def main() -> None:
             )
         )
 
+    gen_kwargs = build_generation_kwargs(
+        model=model,
+        tokenizer=tokenizer,
+        max_new_tokens=max_new_tokens,
+        repetition_penalty=repetition_penalty,
+    )
     total_written = 0
 
     with torch.inference_mode():
@@ -260,20 +374,16 @@ def main() -> None:
             input_len = encoded["input_ids"].shape[1]
 
             t0 = time.perf_counter()
-            output_ids = model.generate(
-                **encoded,
-                max_new_tokens=max_new_tokens,
-                do_sample=False,
-                pad_token_id=tokenizer.pad_token_id,
-                eos_token_id=tokenizer.eos_token_id,
-            )
+            output_ids = model.generate(**encoded, **gen_kwargs)
             batch_elapsed = time.perf_counter() - t0
             per_item_latency = round(batch_elapsed / len(batch_records), 3)
 
             batch_rows: list[dict[str, Any]] = []
             for idx, rec in enumerate(batch_records):
                 gen_tokens = output_ids[idx][input_len:]
-                text = tokenizer.decode(gen_tokens, skip_special_tokens=True)
+                text = decode_generated_tokens(
+                    tokenizer, gen_tokens, enable_thinking=args.enable_thinking
+                )
                 non_pad = int((gen_tokens != tokenizer.pad_token_id).sum().item())
                 batch_rows.append(
                     {

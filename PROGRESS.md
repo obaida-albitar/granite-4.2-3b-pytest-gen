@@ -40,7 +40,7 @@
   - Updated `PROGRESS.md` + Git commit
 
 ### Phase 2: 10-Step GPU Smoke Test
-- **Status:** `[ ]`
+- **Status:** `[x]` Completed 2026-12-08.
 - **Where / Time / Cost:** Colab `L4` | ~5 min | `~1–2` Colab units
 - **Commands:**
   ```bash
@@ -50,7 +50,32 @@
   ```
 - **Required Output Artifacts:**
   - `results/smoke_preds.jsonl` (5 test predictions generated & parsed cleanly)
+  - `results/smoke_training_metrics.json` (GPU, trainer history, and loss)
   - `0` active Colab sessions confirmed
+
+On 2026-12-08 the first completed training run reached step 10 on an NVIDIA L4.
+With zero-shot prompting, four of five generated suites parsed. The palindrome
+suite repeated a test case and reached the 1,024-token limit mid-definition.
+The original predictions and metrics are in `outputs/smoke_attempts/zero_shot/`.
+The successful run used the existing one-shot example for all five held-out inputs.
+All five suites parsed, imported `solution`, and contained 26 test functions in total.
+Training took 194.46 seconds including validation, with training loss 0.2809 and
+validation loss 0.2366. The smoke check verifies Python syntax and test presence.
+
+- **Phase 2 Execution Metrics (`scripts.evaluate`):**
+  - `results/smoke_preds.jsonl` (10-step LoRA + `--few-shot`, 5 examples): `100.0%` syntax valid (`5/5`), `100.0%` `imports_solution`, **`40.0%` pass rate** (`2/5`), **`20.0%` e2e mutation kill** (`100.0%` on passing mutable suite), `362.4` avg generated tokens, `25.41s` avg latency.
+  - `outputs/smoke_attempts/zero_shot/predictions.jsonl` (10-step LoRA, zero-shot, 5 examples): **`80.0%` syntax valid** (`4/5`, `kodcode_f517cb5590b4` hit `SyntaxError` at 1,024-token repetition loop), **`20.0%` pass rate** (`1/5`), `495.6` avg generated tokens, `35.49s` avg latency.
+- **Prompt & `.gitignore` Notes:**
+  - `smoke` mode intentionally uses `--few-shot` in `scripts/run_on_colab.sh` for 10-step formatting stability, whereas full fine-tuning (`train` / `resume-train`) evaluates `final_adapter` zero-shot.
+  - `.gitignore` ignores `results/*.jsonl` (and `outputs/`), so `results/smoke_preds.jsonl` and `outputs/smoke_attempts/` remain local/untracked while `results/smoke_training_metrics.json`, `results/*_metrics.json`, and `results/benchmark_summary.md` are git-tracked.
+- **Phase 2 Review Findings (F1–F7):**
+  - **F1 (Fixed):** Added `generation.repetition_penalty: 1.05` (`config.yaml`) and `--repetition-penalty` + `build_generation_kwargs()` (`scripts/generate_predictions.py`) to prevent greedy repetition loops.
+  - **F2 (Fixed):** `build_generation_kwargs()` merges `model.generation_config.eos_token_id` with `tokenizer.eos_token_id` (preserving order and deduplicating) instead of unconditionally overriding multi-EOS stop tokens.
+  - **F3 (Fixed):** Added `decode_generated_tokens()` (`scripts/generate_predictions.py`) to preserve `<think>`/`</think>` delimiters while stripping other special tokens, and updated `strip_thinking_blocks()` (`scripts/prompts.py`) to handle prompt-injected `</think>` and case-insensitive unclosed `<think>`.
+  - **F4 (Fixed):** Updated `format_markdown_table()` (`scripts/evaluate.py`) to include the 8th `Avg Tokens` column and added `--include-metrics` (defaulting to prepending `results/reference_gold_metrics.json` when present and not `--reference`, deduplicated by `run_name`).
+  - **F5 (Fixed + Documented):** Split `baseline` mode in `scripts/run_on_colab.sh` into two `colab exec` + `colab download` steps so `results/base_zeroshot.jsonl` is checkpointed locally before `--few-shot` runs; documented smoke `--few-shot` vs train zero-shot above.
+  - **F6 (Fixed):** Aligned `README.md` and `notebooks/granite_pytest_finetune.ipynb` with `baseline-thinking`, `Avg Tokens`, and `outputs/granite-4.2-3b-pytest-lora/training_loss_curve.png`; removed empty leftover `results/smoke_attempts/` directory.
+  - **F7 (Known Limitation):** `scripts/validate_smoke.py` intentionally checks only GPU presence, final step 10, 5 IDs, Python syntax, and `num_test_functions > 0` (not `imports_solution` or `pytest` pass rate); full execution pass rate is measured by `scripts/evaluate.py` (`40.0%` on 10-step smoke).
 
 ### Phase 3: Base Model Baselines (3 Baselines) + Local Evaluation
 - **Status:** `[ ]`
@@ -113,7 +138,7 @@
 | Baseline Quota | 2026-12-03 | — | `200.00` | `200.00` | `0.00` | `0` | Initial monthly Google AI Pro balance |
 | Phase 0 (Setup & Tests) | 2026-12-03 | Local CPU | `200.00` | `200.00` | `0.00` | `0` | Resumability upgrades, unit/sandbox tests, Git init |
 | Phase 1 (Dataset & Gold) | 2026-12-03 | Local 8-core CPU | `200.00` | `200.00` | `0.00` | `0` | Curated 2,000/150/150 splits + `reference_gold` eval |
-| Phase 2 (Smoke Test) | — | Colab `L4` | — | — | — | — | Pending |
+| Phase 2 (Smoke Test) | 2026-12-08 | Colab `L4` | `200.00` | `199.42` | `0.58` | `0` | Balance change across attempts. One-shot run verified at step 10 with 5/5 suites parsed. |
 | Phase 3 (`baseline` + `baseline-thinking`) | — | Colab `L4` | — | — | — | — | Pending |
 | Phase 4 (`train` / `resume-train`) | — | Colab `L4` | — | — | — | — | Pending |
 | Phase 5 (Publish / Optional GGUF) | — | Local / Optional | — | — | — | — | Pending |
@@ -156,4 +181,4 @@ Run these checks at the start of any new conversation before continuing:
    - Phase 2 complete -> `results/smoke_preds.jsonl`
    - Phase 3 complete -> `results/base_{zeroshot,fewshot,thinking}.jsonl` and `results/base_*_metrics.json`
    - Phase 4 complete -> `outputs/granite-4.2-3b-pytest-lora/final_adapter/`, `training_metrics.json`, `training_loss_curve.png`, `results/finetuned_lora.jsonl`
-4. **Execute the next unchecked phase — Phase 2 (`./scripts/run_on_colab.sh smoke`)** (or `./scripts/run_on_colab.sh resume-train` if Phase 4 training was interrupted mid-run; `--resume` flags automatically skip completed IDs).
+4. **Resume at Phase 3** with `./scripts/run_on_colab.sh baseline`, followed by `./scripts/run_on_colab.sh baseline-thinking` and the local evaluation command in the Phase 3 checklist.

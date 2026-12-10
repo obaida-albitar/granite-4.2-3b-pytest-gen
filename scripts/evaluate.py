@@ -159,13 +159,19 @@ def format_markdown_table(summaries: list[dict[str, Any]]) -> str:
         "Branch Cov (All)",
         "Mutation Kill (All)",
         "Avg Latency",
+        "Avg Tokens",
     ]
     lines = [
         "| " + " | ".join(headers) + " |",
-        "| :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for s in summaries:
         lat = f"{s['avg_latency_sec']:.2f}s" if s.get("avg_latency_sec") is not None else "—"
+        tok = (
+            f"{s['avg_generated_tokens']:.1f}"
+            if s.get("avg_generated_tokens") is not None
+            else "—"
+        )
         lines.append(
             f"| `{s['run_name']}` "
             f"| {s['syntax_valid_pct']:.1f}% "
@@ -173,7 +179,8 @@ def format_markdown_table(summaries: list[dict[str, Any]]) -> str:
             f"| {s['line_coverage_pct']:.1f}% "
             f"| {s['branch_coverage_pct']:.1f}% "
             f"| {s['mutation_score_e2e_pct']:.1f}% "
-            f"| {lat} |"
+            f"| {lat} "
+            f"| {tok} |"
         )
     return "\n".join(lines)
 
@@ -201,6 +208,16 @@ def main() -> None:
         help="Skip AST mutation testing for faster evaluation.",
     )
     parser.add_argument(
+        "--include-metrics",
+        type=Path,
+        nargs="*",
+        default=None,
+        help=(
+            "Optional existing *_metrics.json files to prepend to the Markdown table. "
+            "By default, includes results/reference_gold_metrics.json when evaluating model predictions."
+        ),
+    )
+    parser.add_argument(
         "--output-md",
         type=Path,
         default=Path("results/benchmark_summary.md"),
@@ -213,7 +230,7 @@ def main() -> None:
     results_dir = Path(eval_cfg["results_dir"])
     results_dir.mkdir(parents=True, exist_ok=True)
 
-    summaries: list[dict[str, Any]] = []
+    evaluated_summaries: list[dict[str, Any]] = []
     field_name = "reference_test" if args.reference else "prediction"
 
     for pred_path in args.predictions:
@@ -229,8 +246,35 @@ def main() -> None:
         )
         metrics_path = results_dir / f"{run_name}_metrics.json"
         metrics_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
-        summaries.append(report["summary"])
+        evaluated_summaries.append(report["summary"])
         print(f"\nSaved detailed metrics to {metrics_path}")
+
+    deduped_evaluated: dict[str, dict[str, Any]] = {}
+    for summary in evaluated_summaries:
+        deduped_evaluated[summary["run_name"]] = summary
+    evaluated_list = list(deduped_evaluated.values())
+    evaluated_names = set(deduped_evaluated.keys())
+
+    include_paths: list[Path] = []
+    if args.include_metrics is not None:
+        include_paths = list(args.include_metrics)
+    elif not args.reference:
+        ref_metrics_path = results_dir / "reference_gold_metrics.json"
+        if ref_metrics_path.exists():
+            include_paths = [ref_metrics_path]
+
+    included_list: list[dict[str, Any]] = []
+    seen_included: set[str] = set()
+    for metrics_file in include_paths:
+        payload = json.loads(metrics_file.read_text(encoding="utf-8"))
+        summary = payload["summary"] if "summary" in payload else payload
+        run_name = summary["run_name"]
+        if run_name in evaluated_names or run_name in seen_included:
+            continue
+        seen_included.add(run_name)
+        included_list.append(summary)
+
+    summaries = included_list + evaluated_list
 
     table_md = format_markdown_table(summaries)
     args.output_md.parent.mkdir(parents=True, exist_ok=True)

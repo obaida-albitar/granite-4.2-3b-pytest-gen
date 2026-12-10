@@ -203,7 +203,6 @@ def build_sft_config(cfg: dict[str, Any], output_dir: Path, max_steps: int) -> A
         "gradient_accumulation_steps": tr_cfg["gradient_accumulation_steps"],
         "learning_rate": float(tr_cfg["learning_rate"]),
         "lr_scheduler_type": tr_cfg["lr_scheduler_type"],
-        "warmup_ratio": tr_cfg["warmup_ratio"],
         "weight_decay": tr_cfg["weight_decay"],
         "max_grad_norm": tr_cfg["max_grad_norm"],
         "logging_steps": tr_cfg["logging_steps"],
@@ -222,6 +221,10 @@ def build_sft_config(cfg: dict[str, Any], output_dir: Path, max_steps: int) -> A
         "seed": cfg["project"]["seed"],
         "save_strategy": "steps",
     }
+
+    # Newer Transformers accepts the warmup fraction through warmup_steps.
+    warmup_arg = "warmup_ratio" if "warmup_ratio" in sig else "warmup_steps"
+    kwargs[warmup_arg] = tr_cfg["warmup_ratio"]
 
     if "eval_strategy" in sig:
         kwargs["eval_strategy"] = "steps"

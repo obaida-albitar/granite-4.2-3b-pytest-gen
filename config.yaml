@@ -60,6 +60,7 @@ training:
 generation:
   max_new_tokens: 1024
   temperature: 0.0  # Greedy deterministic decoding for reproducible benchmarks
+  repetition_penalty: 1.05  # Mild repetition penalty to prevent greedy token loops
   batch_size: 4
 
 evaluation:

@@ -1,0 +1,49 @@
+{
+  "base_model_id": "ibm-granite/granite-4.2-3b",
+  "gpu_name": "NVIDIA L4",
+  "compute_dtype": "torch.bfloat16",
+  "train_examples": 2000,
+  "val_examples": 150,
+  "elapsed_sec": 194.46,
+  "resumed_from_checkpoint": null,
+  "train_metrics": {
+    "train_runtime": 193.8046,
+    "train_samples_per_second": 0.826,
+    "train_steps_per_second": 0.052,
+    "total_flos": 3351908026552320.0,
+    "train_loss": 0.2809234619140625,
+    "epoch": 0.08
+  },
+  "log_history": [
+    {
+      "loss": 0.2809234619140625,
+      "grad_norm": 0.546875,
+      "learning_rate": 6.030737921409169e-06,
+      "entropy": 0.2270606828853488,
+      "mean_token_accuracy": 0.921953073143959,
+      "num_tokens": 126235.0,
+      "epoch": 0.08,
+      "step": 10
+    },
+    {
+      "eval_loss": 0.23664647340774536,
+      "eval_runtime": 40.6634,
+      "eval_samples_per_second": 3.689,
+      "eval_steps_per_second": 0.935,
+      "eval_entropy": 0.23419189727620074,
+      "eval_mean_token_accuracy": 0.9289734943916923,
+      "eval_num_tokens": 126235.0,
+      "epoch": 0.08,
+      "step": 10
+    },
+    {
+      "train_runtime": 193.8046,
+      "train_samples_per_second": 0.826,
+      "train_steps_per_second": 0.052,
+      "total_flos": 3351908026552320.0,
+      "train_loss": 0.2809234619140625,
+      "epoch": 0.08,
+      "step": 10
+    }
+  ]
+}

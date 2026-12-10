@@ -12,7 +12,7 @@ General small models often generate unit tests that look plausible on screen but
    - **Pytest Pass Rate (%)**
    - **Line Coverage & Branch Coverage (%)**
    - **AST Mutation Kill Rate (%)** — mutates the target code (flipping comparisons, booleans, returns, and arithmetic operators) to verify tests actually catch real bugs rather than writing trivial assertions.
-   - **Mean Generation Latency (s)**
+   - **Mean Generation Latency (s) & Avg Generated Tokens**
 
 ---
 
@@ -93,7 +93,10 @@ Verify your Google AI Pro Colab compute unit balance at [colab.research.google.c
 # 2) Generate baseline predictions (base zero-shot + base 1-shot)
 ./scripts/run_on_colab.sh baseline
 
-# 3) Run full 2-epoch QLoRA fine-tuning + generate fine-tuned test predictions
+# 3) Generate base predictions with Granite 4.2 native <think> mode
+./scripts/run_on_colab.sh baseline-thinking
+
+# 4) Run full 2-epoch QLoRA fine-tuning + generate fine-tuned test predictions
 ./scripts/run_on_colab.sh train
 ```
 *(Default GPU is `L4`. To use a `T4` instead, prefix any command with `GPU=T4`.)*
@@ -104,7 +107,7 @@ Upload this project folder to Google Drive (or push to GitHub) and open `noteboo
 ### Step 3 — Run the Execution & Mutation Benchmark Locally (0 Colab Units)
 ```bash
 .venv/bin/python -m scripts.evaluate \
-  --predictions results/base_zeroshot.jsonl results/base_fewshot.jsonl results/finetuned_lora.jsonl
+  --predictions results/base_zeroshot.jsonl results/base_fewshot.jsonl results/base_thinking.jsonl results/finetuned_lora.jsonl
 ```
 This writes per-example metrics to `results/*_metrics.json` and generates a clean comparison table in `results/benchmark_summary.md`.
 
@@ -131,12 +134,13 @@ This writes per-example metrics to `results/*_metrics.json` and generates a clea
 
 ## Benchmark Results *(Populate After Training)*
 
-| Model / Run | Syntax Valid | Pass Rate | Line Cov (All) | Branch Cov (All) | Mutation Kill (All) | Avg Latency |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `base_zeroshot` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| `base_fewshot` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| `finetuned_lora` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| `reference_gold` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | — |
+| Model / Run | Syntax Valid | Pass Rate | Line Cov (All) | Branch Cov (All) | Mutation Kill (All) | Avg Latency | Avg Tokens |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `base_zeroshot` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| `base_fewshot` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| `base_thinking` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| `finetuned_lora` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| `reference_gold` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | — | — |
 
 ## License
 - **Code & Fine-Tuned Adapter:** Apache 2.0 (matching `ibm-granite/granite-4.2-3b`).

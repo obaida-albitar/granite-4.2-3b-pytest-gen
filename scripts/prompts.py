@@ -140,16 +140,22 @@ def apply_granite_chat_template(
 
 
 _THINK_BLOCK_RE = re.compile(r"<think>.*?</think>", flags=re.DOTALL | re.IGNORECASE)
+_OPEN_THINK_RE = re.compile(r"<think>", flags=re.IGNORECASE)
+_CLOSE_THINK_RE = re.compile(r"</think>", flags=re.IGNORECASE)
 _CODE_FENCE_RE = re.compile(
     r"```(?:python|py)?\s*\n(.*?)```", flags=re.DOTALL | re.IGNORECASE
 )
 
 
 def strip_thinking_blocks(text: str) -> str:
-    """Remove `<think>...</think>` reasoning blocks (and unclosed leading `<think>`)."""
+    """Remove `<think>...</think>` blocks, prompt-injected `</think>` prefixes, and unclosed `<think>` tails."""
     cleaned = _THINK_BLOCK_RE.sub("", text)
-    if "<think>" in cleaned and "</think>" not in cleaned:
-        cleaned = cleaned.split("<think>", 1)[0]
+    close_matches = list(_CLOSE_THINK_RE.finditer(cleaned))
+    if close_matches:
+        cleaned = cleaned[close_matches[-1].end() :]
+    open_match = _OPEN_THINK_RE.search(cleaned)
+    if open_match:
+        cleaned = cleaned[: open_match.start()]
     return cleaned.strip()
 
 
@@ -163,7 +169,13 @@ def extract_python_code(raw_output: str) -> str:
 
     # Fallback: if the model started a code fence that got truncated at max_new_tokens
     if "```" in cleaned:
-        after_fence = re.sub(r"^.*?```(?:python|py)?\s*\n?", "", cleaned, count=1, flags=re.DOTALL)
+        after_fence = re.sub(
+            r"^.*?```(?:python|py)?\s*\n?",
+            "",
+            cleaned,
+            count=1,
+            flags=re.DOTALL | re.IGNORECASE,
+        )
         return after_fence.replace("```", "").strip()
 
     return cleaned.strip()

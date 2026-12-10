@@ -15,7 +15,12 @@ set -euo pipefail
 MODE="${1:-smoke}"
 GPU="${GPU:-L4}"
 SESSION="granite-pytest-ft"
+if [[ "$MODE" == "smoke" ]]; then
+  SESSION="granite-pytest-smoke-$$"
+fi
 COLAB_BIN="${COLAB_BIN:-.venv/bin/colab}"
+# Allow a newly provisioned VM time to start its Jupyter kernel.
+export REQUEST_TIMEOUT="${REQUEST_TIMEOUT:-120}"
 DRIVE_BACKUP_DIR="/content/drive/MyDrive/granite-4.2-3b-pytest-gen/checkpoints"
 
 case "$MODE" in
@@ -54,8 +59,10 @@ trap cleanup EXIT
 echo ">>> Provisioning Colab GPU ($GPU) session '$SESSION'..."
 "$COLAB_BIN" new -s "$SESSION" --gpu "$GPU"
 
-echo ">>> Mounting Google Drive on '$SESSION'..."
-"$COLAB_BIN" drivemount -s "$SESSION"
+if [[ "$MODE" != "smoke" ]]; then
+  echo ">>> Mounting Google Drive on '$SESSION'..."
+  "$COLAB_BIN" drivemount -s "$SESSION"
+fi
 
 echo ">>> Uploading workspace scripts and processed dataset..."
 BUNDLE_ITEMS=(
@@ -119,6 +126,7 @@ run_live(
     [
         "python", "-u", "-m", "scripts.generate_predictions",
         "--adapter-dir", "outputs/granite-4.2-3b-pytest-lora/final_adapter",
+        "--few-shot",
         "--output", "results/smoke_preds.jsonl",
         "--limit", "5",
     ],
@@ -126,11 +134,15 @@ run_live(
 )
 PYEOF
     mkdir -p results
+    "$COLAB_BIN" download -s "$SESSION" /content/work/outputs/granite-4.2-3b-pytest-lora/training_metrics.json ./results/smoke_training_metrics.json
     "$COLAB_BIN" download -s "$SESSION" /content/work/results/smoke_preds.jsonl ./results/smoke_preds.jsonl
+    .venv/bin/python -m scripts.validate_smoke \
+      --training-metrics results/smoke_training_metrics.json \
+      --predictions results/smoke_preds.jsonl
     ;;
 
   baseline)
-    echo ">>> Generating base model predictions (zero-shot & few-shot) on $GPU..."
+    echo ">>> Generating base model zero-shot predictions on $GPU..."
     "$COLAB_BIN" exec -s "$SESSION" --timeout 0 <<'PYEOF'
 run_live(
     [
@@ -140,6 +152,11 @@ run_live(
     ],
     cwd="/content/work",
 )
+PYEOF
+    mkdir -p results
+    "$COLAB_BIN" download -s "$SESSION" /content/work/results/base_zeroshot.jsonl ./results/base_zeroshot.jsonl
+    echo ">>> Generating base model few-shot predictions on $GPU..."
+    "$COLAB_BIN" exec -s "$SESSION" --timeout 0 <<'PYEOF'
 run_live(
     [
         "python", "-u", "-m", "scripts.generate_predictions",
@@ -150,8 +167,6 @@ run_live(
     cwd="/content/work",
 )
 PYEOF
-    mkdir -p results
-    "$COLAB_BIN" download -s "$SESSION" /content/work/results/base_zeroshot.jsonl ./results/base_zeroshot.jsonl
     "$COLAB_BIN" download -s "$SESSION" /content/work/results/base_fewshot.jsonl ./results/base_fewshot.jsonl
     ;;
 
