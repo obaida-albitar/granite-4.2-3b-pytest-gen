@@ -59,7 +59,7 @@ trap cleanup EXIT
 echo ">>> Provisioning Colab GPU ($GPU) session '$SESSION'..."
 "$COLAB_BIN" new -s "$SESSION" --gpu "$GPU"
 
-if [[ "$MODE" != "smoke" ]]; then
+if [[ "$MODE" == "train" || "$MODE" == "resume-train" ]]; then
   echo ">>> Mounting Google Drive on '$SESSION'..."
   "$COLAB_BIN" drivemount -s "$SESSION"
 fi
