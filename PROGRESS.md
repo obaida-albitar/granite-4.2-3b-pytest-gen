@@ -78,8 +78,8 @@ validation loss 0.2366. The smoke check verifies Python syntax and test presence
   - **F7 (Known Limitation):** `scripts/validate_smoke.py` intentionally checks only GPU presence, final step 10, 5 IDs, Python syntax, and `num_test_functions > 0` (not `imports_solution` or `pytest` pass rate); full execution pass rate is measured by `scripts/evaluate.py` (`40.0%` on 10-step smoke).
 
 ### Phase 3: Base Model Baselines (3 Baselines) + Local Evaluation
-- **Status:** `[ ]`
-- **Where / Time / Cost:** Colab `L4` + Local CPU | ~10–20 min | `~2–6` Colab units
+- **Status:** `[x]` Completed 2026-12-10.
+- **Where / Time / Cost:** Colab `L4` + Local CPU | `7.32` Colab units (`0` active sessions confirmed)
 - **Commands:**
   ```bash
   ./scripts/run_on_colab.sh baseline
@@ -92,6 +92,11 @@ validation loss 0.2366. The smoke check verifies Python syntax and test presence
   - `results/base_thinking.jsonl` & `results/base_thinking_metrics.json`
   - `results/benchmark_summary.md`
   - Updated `PROGRESS.md` + Git commit
+
+On 2026-12-10 all three base `ibm-granite/granite-4.2-3b` baselines (150 test examples each) completed on Colab `L4` and were evaluated locally:
+- `base_zeroshot`: `76.7%` syntax valid, `16.0%` pass rate, `11.7%` e2e mutation kill (`17.59s` latency, `802.1` avg tokens).
+- `base_fewshot`: Strongest base configuration with `94.7%` syntax validity, `26.7%` pass rate, and `19.7%` e2e mutation kill (`14.87s` latency, `564.0` avg tokens), as the single in-context example stabilized `pytest` formatting.
+- `base_thinking`: Improved pass rate over zero-shot (`21.3%` vs `16.0%`), but spent an average of `1756.7` tokens (`36.56s` latency) on `<think>` reasoning: `82/150` (`54.7%`) hit the `max_new_tokens=2048` cap (`55` of which failed syntax), and `57/150` (`38.0%`) were syntax-invalid overall (`62.0%` syntax valid), yielding `11.9%` e2e mutation kill. This strongly motivates non-thinking completion-only QLoRA fine-tuning in Phase 4.
 
 ### Phase 4: Full QLoRA Fine-Tune + Local Evaluation
 - **Status:** `[ ]`
@@ -139,7 +144,8 @@ validation loss 0.2366. The smoke check verifies Python syntax and test presence
 | Phase 0 (Setup & Tests) | 2026-12-03 | Local CPU | `200.00` | `200.00` | `0.00` | `0` | Resumability upgrades, unit/sandbox tests, Git init |
 | Phase 1 (Dataset & Gold) | 2026-12-03 | Local 8-core CPU | `200.00` | `200.00` | `0.00` | `0` | Curated 2,000/150/150 splits + `reference_gold` eval |
 | Phase 2 (Smoke Test) | 2026-12-08 | Colab `L4` | `200.00` | `199.42` | `0.58` | `0` | Balance change across attempts. One-shot run verified at step 10 with 5/5 suites parsed. |
-| Phase 3 (`baseline` + `baseline-thinking`) | — | Colab `L4` | — | — | — | — | Pending |
+| Phase 3 (`baseline`: `base_zeroshot` + `base_fewshot`) | 2026-12-10 | Colab `L4` | `199.19` | `195.55` | `3.64` | `0` | Pre-Phase 3 balance was `199.19` after delayed Phase 2 settlement. Generated 150 + 150 predictions. |
+| Phase 3 (`baseline-thinking`: `base_thinking`) | 2026-12-10 | Colab `L4` | `195.55` | `191.87` | `3.68` | `0` | Generated 150 `<think>` predictions; total Phase 3 spend `7.32` units, `0` active sessions confirmed via `.venv/bin/colab sessions`. |
 | Phase 4 (`train` / `resume-train`) | — | Colab `L4` | — | — | — | — | Pending |
 | Phase 5 (Publish / Optional GGUF) | — | Local / Optional | — | — | — | — | Pending |
 
@@ -156,9 +162,9 @@ validation loss 0.2366. The smoke check verifies Python syntax and test presence
 | Model / Run | Syntax Valid | Pass Rate | Line Cov (All) | Branch Cov (All) | Mutation Kill (All) | Avg Latency | Avg Tokens |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `reference_gold` | 100.0% | 100.0% | 99.7% | 98.4% | 74.6% | — | — |
-| `base_zeroshot` | — | — | — | — | — | — | — |
-| `base_fewshot` | — | — | — | — | — | — | — |
-| `base_thinking` | — | — | — | — | — | — | — |
+| `base_zeroshot` | 76.7% | 16.0% | 16.0% | 15.7% | 11.7% | 17.59s | 802.1 |
+| `base_fewshot` | 94.7% | 26.7% | 26.6% | 26.5% | 19.7% | 14.87s | 564.0 |
+| `base_thinking` | 62.0% | 21.3% | 21.0% | 20.8% | 11.9% | 36.56s | 1756.7 |
 | `finetuned_lora` | — | — | — | — | — | — | — |
 
 ---
@@ -181,4 +187,7 @@ Run these checks at the start of any new conversation before continuing:
    - Phase 2 complete -> `results/smoke_preds.jsonl`
    - Phase 3 complete -> `results/base_{zeroshot,fewshot,thinking}.jsonl` and `results/base_*_metrics.json`
    - Phase 4 complete -> `outputs/granite-4.2-3b-pytest-lora/final_adapter/`, `training_metrics.json`, `training_loss_curve.png`, `results/finetuned_lora.jsonl`
-4. **Resume at Phase 3** with `./scripts/run_on_colab.sh baseline`, followed by `./scripts/run_on_colab.sh baseline-thinking` and the local evaluation command in the Phase 3 checklist.
+4. **Resume at Phase 4** with `./scripts/run_on_colab.sh train` (or `./scripts/run_on_colab.sh resume-train` if interrupted), followed by local evaluation against all 3 Phase 3 baselines + `finetuned_lora`:
+   ```bash
+   .venv/bin/python -m scripts.evaluate --predictions results/base_zeroshot.jsonl results/base_fewshot.jsonl results/base_thinking.jsonl results/finetuned_lora.jsonl
+   ```

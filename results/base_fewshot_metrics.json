@@ -1,0 +1,3019 @@
+{
+  "summary": {
+    "run_name": "base_fewshot",
+    "num_examples": 150,
+    "syntax_valid_pct": 94.67,
+    "imports_solution_pct": 94.0,
+    "pass_rate_pct": 26.67,
+    "line_coverage_pct": 26.58,
+    "branch_coverage_pct": 26.47,
+    "line_coverage_passing_pct": 99.68,
+    "mutation_score_e2e_pct": 19.67,
+    "mutation_score_passing_pct": 84.35,
+    "avg_test_functions": 6.91,
+    "avg_latency_sec": 14.87,
+    "avg_generated_tokens": 564.0
+  },
+  "examples": [
+    {
+      "id": "kodcode_0b552ed2a7b1",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 6,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_generate_grid_large_k - assert [[1, 1], [1, ...... | FAILED test_solution.py::test_generate_grid_zero_width - assert [[], [], []] ... | 2 failed, 5 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_cabeb330ad14",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 10,
+        "num_assertions": 35,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_height_balanced_tree_large_even - assert 4 == 3 | FAILED test_solution.py::test_height_balanced_tree_complex_structure - assert... | 4 failed, 6 passed in 0.13s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_f517cb5590b4",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 22,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_mixed_case_and_symbols - AssertionError: assert... | FAILED test_solution.py::test_unicode_alphanumeric - AssertionError: assert T... | 2 failed, 4 passed in 0.10s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_caaa21fe0de6",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_8c4c74f31767",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 15,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_valid_moves_different - AssertionError: assert ... | FAILED test_solution.py::test_case_insensitive_or_exact_case - assert 'Invali... | 2 failed, 2 passed in 0.10s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_ddd5a29e1aaf",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": false,
+        "imports_solution": false,
+        "num_test_functions": 0,
+        "num_assertions": 0,
+        "passed": false,
+        "timed_out": false,
+        "return_code": -1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "SyntaxError: bytes can only contain ASCII literal characters (<unknown>, line 23)",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_d74d59af783a",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 10,
+        "num_assertions": 17,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_perfect_numbers_large_n - assert [6, 28, 496] =... | 1 failed, 9 passed in 0.28s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_b1576f8929b5",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 2,
+        "num_assertions": 2,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_shortest_path[case4] - TypeError: unsupported o... | FAILED test_solution.py::test_solve_with_multiple_cases - TypeError: cannot u... | 6 failed in 0.05s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_9a459a54a196",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 15,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 4,
+        "mutants_killed": 4,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_8be0fc2044d0",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_process_unicode_strings_single_element - NameEr... | FAILED test_solution.py::test_process_unicode_strings_unicode_various - NameE... | 5 failed, 2 passed in 0.07s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_363f16bddcfa",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 19,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_longer_lists - assert 300 == 202 | FAILED test_solution.py::test_all_same_values - NameError: name 'max_non_adja... | 2 failed, 4 passed in 0.09s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_c4a5c25ee014",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 10,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_print_counts_format - AssertionError: assert 'R... | 1 failed, 6 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_d13c8b07d59b",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 11,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_min_edit_distance_multiple_operations - Asserti... | FAILED test_solution.py::test_min_edit_distance_invalid_bounds_raises - Faile... | 3 failed, 5 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_fe12e0337c2e",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 10,
+        "num_assertions": 13,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_f22f746ed098",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": false,
+        "num_test_functions": 5,
+        "num_assertions": 8,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_dynamic_import_duplicate_module - NameError: na... | FAILED test_solution.py::test_dynamic_import_with_explicit_file_path - NameEr... | 5 failed in 0.07s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_cb8c350f9aa6",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 12,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 4,
+        "mutants_killed": 4,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_180b7133b673",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 11,
+        "num_assertions": 31,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_product_price_precision - AssertionError: asser... | FAILED test_solution.py::test_cart_remove_nonexistent_item - assert 1.0 == 1.2 | 3 failed, 8 passed in 0.14s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_a78e479c62fa",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 8,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_format_input_basic - AssertionError: assert [[(... | FAILED test_solution.py::test_format_input_mixed - IndexError: list index out... | 5 failed, 1 passed in 0.07s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_35aff9359c90",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_filter_strings_with_a_mixed_case - AssertionErr... | 1 failed, 5 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_a435cf7a7b8a",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 11,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_37de1676a951",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 3,
+        "num_assertions": 43,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_int_to_roman_edge_cases - AssertionError: asser... | 1 failed, 2 passed in 0.14s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_0f73fd2ecc8e",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 10,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_rotate_with_large_n - assert [3, 1, 2] == [2, 3... | 1 failed, 7 passed in 0.09s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_3e467f109497",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 11,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_connect_full_tree - assert <solution.TreeNode o... | FAILED test_solution.py::test_connect_invalid_bounds_raises - NameError: name... | 2 failed, 3 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_fb5552ff5ebf",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 6,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_replace_question_marks_with_fixed_letters - Ass... | FAILED test_solution.py::test_replace_question_marks_longer_string - Assertio... | 3 failed, 4 passed in 0.09s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_fc223f0f552f",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 10,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_bulk_purchase_boundary_equal_to_threshold - ass... | 1 failed, 5 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_dd15b253df75",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 96.77,
+        "branch_coverage": 96.77,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_82190375d17e",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 12,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_simulate_markov_chain_basic - IndexError: list ... | 1 failed, 5 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_6ea07298dc4b",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 3,
+        "num_assertions": 11,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_fibonacci_large_values - assert 514229 == 832040 | 1 failed, 2 passed in 0.07s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_1f03e4fd9f16",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_four_ropes - assert 19 == 11 | FAILED test_solution.py::test_large_numbers - assert 900 == (500 + 500) | 3 failed, 4 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_b65501900712",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 9,
+        "num_assertions": 9,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_bca8d7de90e1",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 3,
+        "num_assertions": 6,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_generate_packing_patterns_basic - AssertionErro... | FAILED test_solution.py::test_generate_packing_patterns_edge_values - Asserti... | 2 failed, 1 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_17ce2df37e4b",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 24,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 91.67,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_8be8997c0774",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 9,
+        "num_assertions": 11,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_multiple_islands_with_holes - assert 4 == 2 | FAILED test_solution.py::test_input_modified_inplace - assert 2 == 1 | 3 failed, 6 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_825b7d0bddf2",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_multiple_paths_choose_shorter - KeyError: 'T' | FAILED test_solution.py::test_complex_graph - AssertionError: assert (True, [... | 3 failed, 3 passed in 0.07s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_6e3120be0b72",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_ec99ec73ced4",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 10,
+        "num_assertions": 13,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_find_min_correctness_comprehensive - AssertionE... | 1 failed, 9 passed in 0.09s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_75ffe5c2d6b5",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_69e0c9451189",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 4,
+        "mutants_killed": 2,
+        "mutation_score": 50.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_b1de2bd619ba",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 17,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_canSumToTarget_basic - assert True is False | FAILED test_solution.py::test_canSumToTarget_duplicate_numbers - assert False... | 2 failed, 4 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_560f4f683340",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": false,
+        "imports_solution": false,
+        "num_test_functions": 0,
+        "num_assertions": 0,
+        "passed": false,
+        "timed_out": false,
+        "return_code": -1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "SyntaxError: invalid syntax (<unknown>, line 28)",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_eac23ec0e960",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 11,
+        "num_assertions": 11,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_compare_dicts_mixed_types_should_fail - Asserti... | 1 failed, 10 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_a5a5e87e7a7d",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 17,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_encode_unicode_and_special - AssertionError: as... | FAILED test_solution.py::test_encode_boundary_values - AssertionError: assert... | 5 failed, 3 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_39c2736b9df1",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_057b6035b546",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": false,
+        "imports_solution": false,
+        "num_test_functions": 0,
+        "num_assertions": 0,
+        "passed": false,
+        "timed_out": false,
+        "return_code": -1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "SyntaxError: expected an indented block after function definition on line 106 (<unknown>, line 107)",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_30a25e0354d3",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_4fd05c3dbb7f",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 15,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_largest_rectangle_edge_cases - assert 9 == 15 | FAILED test_solution.py::test_largest_rectangle_large_values - assert 40 == 60 | 3 failed, 3 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_4a38985007cc",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 0,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_print_even_numbers_non_integer_elements - TypeE... | 1 failed, 7 passed in 0.04s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_1269f360383d",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 13,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_largest_rectangle_monotonic_decreasing - assert... | FAILED test_solution.py::test_largest_rectangle_mixed - assert 3 == 2 | 4 failed, 3 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_3f1e1886e663",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_extract_docstring_with_multiline_docstring - As... | 1 failed, 5 passed in 0.04s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_d94da95213ad",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 13,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_min_transformations_multiple_targets - Assertio... | FAILED test_solution.py::test_min_transformations_no_common_prefix - Assertio... | 2 failed, 6 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_99092c381270",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 10,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_segment_tree_empty_not_allowed - Failed: DID NO... | 1 failed, 7 passed in 0.05s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_4a80e0474eff",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 13,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_boundary_conditions - assert [[0, 0], [0, 1]] =... | FAILED test_solution.py::test_invalid_input_type - Failed: DID NOT RAISE Type... | 5 failed, 3 passed in 0.07s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_dbeb55b661dd",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 13,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_isRobotBounded_unbounded_false - AssertionError... | FAILED test_solution.py::test_isRobotBounded_various_patterns - AssertionErro... | 3 failed, 1 passed in 0.05s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_751d1c49e86e",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 10,
+        "num_assertions": 10,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_be1105b05dc0",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": false,
+        "imports_solution": false,
+        "num_test_functions": 0,
+        "num_assertions": 0,
+        "passed": false,
+        "timed_out": false,
+        "return_code": -1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "SyntaxError: invalid syntax (<unknown>, line 22)",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_9e1b3b5a85a2",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_group_anagrams_case_sensitive - AssertionError:... | FAILED test_solution.py::test_group_anagrams_unicode - AssertionError: assert... | 3 failed, 5 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_fb44608d4e9f",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 10,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_top_k_average_normal - assert 4.0 == 6.0 | FAILED test_solution.py::test_top_k_average_negative_scores - assert 1.0 == -3.0 | 2 failed, 4 passed in 0.07s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_0dc432422b69",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 95.83,
+        "branch_coverage": 95.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_be61f3ea896a",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_place_cameras_simple_grid - AssertionError: ass... | FAILED test_solution.py::test_place_cameras_all_walls - AssertionError: asser... | 2 failed, 3 passed in 0.04s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_d768896de9b9",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 11,
+        "num_assertions": 11,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_4fdf6b74e387",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 13,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_87f22c782a5c",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_4c30b9e2bba8",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_classify_nearest_neighbor_empty_training - Valu... | 1 failed, 5 passed in 0.04s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_aed8c3e119d9",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 20,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_is_one_edit_away_length_diff_one_insert_or_remove | FAILED test_solution.py::test_check_one_edit_insert_remove_false_cases - Asse... | 2 failed, 2 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_c16fd2271678",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 8,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_segment_tree_multiple_updates - assert 23 == 30 | FAILED test_solution.py::test_segment_tree_empty_array_raises - Failed: DID N... | 2 failed, 5 passed in 0.05s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_4bc5b3840acd",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 13,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_negative_mines_raises - Failed: DID NOT RAISE V... | FAILED test_solution.py::test_num_mines_exceeds_capacity_raises - Failed: DID... | 4 failed, 4 passed in 0.05s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_4140a8ee4209",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": false,
+        "imports_solution": false,
+        "num_test_functions": 0,
+        "num_assertions": 0,
+        "passed": false,
+        "timed_out": false,
+        "return_code": -1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "SyntaxError: invalid syntax (<unknown>, line 30)",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_6fa78b147b1b",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 14,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_is_anagram_basic - AssertionError: assert False... | FAILED test_solution.py::test_is_anagram_with_punctuation - assert False is True | 2 failed, 5 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_9d1011c87ed1",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 15,
+        "num_assertions": 12,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_is_path_blocked_all_walls - AssertionError: ass... | FAILED test_solution.py::test_is_path_with_wall_at_start - AssertionError: as... | 3 failed, 12 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_fdc3da161e4d",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 3,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_complete_board - AssertionError: assert 'Invali... | FAILED test_solution.py::test_incomplete_board - AssertionError: assert 'Inva... | 2 failed, 2 passed in 0.04s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_56fe918c5857",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 10,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_min_moves_empty - ValueError: max() iterable ar... | 1 failed, 7 passed in 0.05s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_a05e5ea7969a",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 9,
+        "num_assertions": 15,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_punctuation_handling - assert \"Can'T\" == \"Can't\" | FAILED test_solution.py::test_mixed_case_preserves_rest - AssertionError: ass... | 2 failed, 7 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_87bac4e52ec7",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 32,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_SeparateChainingHashTable_resize - assert 3 == 7 | FAILED test_solution.py::test_SeparateChainingHashTable_load_factor_resize - ... | 2 failed, 5 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_3e95839a71af",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 10,
+        "num_assertions": 26,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_word_dictionary_empty_and_single_word - Asserti... | FAILED test_solution.py::test_word_dictionary_complex_wildcards - AssertionEr... | 3 failed, 7 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_57cf2fb7d259",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_count_characters_unicode - AssertionError: asse... | FAILED test_solution.py::test_count_characters_case_sensitivity - AssertionEr... | 2 failed, 5 passed in 0.05s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_84928f61e897",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 9,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_simple_rectangle - AssertionError: assert 9 == 6 | 1 failed, 6 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_588ae2b679ea",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 3,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 1,
+        "mutation_score": 50.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_a487dd9b7455",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_8ced8ec85e4e",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 12,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_e38161c2df00",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 11,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_reverse_words_mixed_case - AssertionError: asse... | FAILED test_solution.py::test_reverse_words_longer_text - AssertionError: ass... | 2 failed, 6 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_8015f4791cfd",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 11,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_process_test_cases_single_case - AssertionError... | FAILED test_solution.py::test_process_test_cases_multiple_cases - AssertionEr... | 6 failed, 1 passed in 0.07s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_0377c81f1fe9",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 12,
+        "num_assertions": 35,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_set_slice - AssertionError: assert True is False | FAILED test_solution.py::test_del_slice - KeyError: slice(0, 1, None) | 4 failed, 8 passed in 0.13s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_39e0193988f7",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_2616e7eb5e2b",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 7,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_rotate_90_degrees_clockwise_four - assert [[3, ... | FAILED test_solution.py::test_rotate_90_degrees_clockwise_negative_values - a... | 3 failed, 5 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_d7912f5da5f8",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 13,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_maximize_sweetness_negative_values - assert -1 ... | FAILED test_solution.py::test_maximize_sweetness_large_k - NameError: name 'k... | 2 failed, 5 passed in 0.07s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_b14b4d3f5b92",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_min_jumps_large_step - assert 1 == 2 | 1 failed, 7 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_2f79c7a78f06",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 7,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_find_pair_with_sum_multiple_pairs - assert (3, ... | FAILED test_solution.py::test_find_pair_with_sum_negative_numbers - assert (-... | 3 failed, 3 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_5cc3ef079553",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 16,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_minheap_multiple_same_values - IndexError: remo... | FAILED test_solution.py::test_minheap_large_values - IndexError: remove_min()... | 4 failed, 1 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_99c8dab503f6",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_generate_permutations_empty - AssertionError: a... | FAILED test_solution.py::test_generate_permutations_with_duplicates - Asserti... | 2 failed, 5 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_1c3d3cd464d8",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 13,
+        "num_assertions": 14,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_reverse_whitespace - AssertionError: assert 'c ... | FAILED test_solution.py::test_reverse_non_ascii - AssertionError: assert '\u306f... | 3 failed, 10 passed in 0.09s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_e1d64c479c77",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 9,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_2bf7c243cb6e",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_ab8ec573e9d8",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 10,
+        "num_assertions": 11,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_unicode_characters - AssertionError: assert Fal... | FAILED test_solution.py::test_many_repetitions - AssertionError: assert False... | 2 failed, 8 passed in 0.07s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_60cd9f6d1db9",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 9,
+        "num_assertions": 13,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_is_optimized_anagram_unicode - AssertionError: ... | 1 failed, 8 passed in 0.09s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_fb804bbdfbd9",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_multiple_clusters - AssertionError: assert 1 == 2 | FAILED test_solution.py::test_invalid_input_not_square - IndexError: string i... | 2 failed, 6 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_6c0a4131ddd5",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 12,
+        "num_assertions": 10,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_is_valid_bst_deep_chain_increasing - assert Fal... | FAILED test_solution.py::test_is_valid_bst_deep_chain_decreasing - assert Fal... | 2 failed, 10 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_e754b0f7f483",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": false,
+        "imports_solution": false,
+        "num_test_functions": 0,
+        "num_assertions": 0,
+        "passed": false,
+        "timed_out": false,
+        "return_code": -1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "SyntaxError: unterminated string literal (detected at line 106) (<unknown>, line 106)",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_5b26cedfd49f",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 9,
+        "num_assertions": 14,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_31319d98a366",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 9,
+        "num_assertions": 25,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_custom_html_parser_invalid_order - AssertionErr... | 1 failed, 8 passed in 0.10s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_ef962c5ff68d",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 8,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_process_email_with_subject_and_multipart - Type... | FAILED test_solution.py::test_process_email_non_multipart_no_subject - TypeEr... | 4 failed, 1 passed in 0.09s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_d70afe703f21",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_process_fractions_floats - assert [(Fraction(3,... | 1 failed, 6 passed in 0.07s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_2544150183ac",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 11,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_69f4dbb4c10f",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 10,
+        "num_assertions": 11,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_multiple_islands - assert 3 == 2 | 1 failed, 9 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_fe6a44e6d63e",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 10,
+        "num_assertions": 10,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_f8d460344a92",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 10,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_shortest_path_bfs_basic - assert [1, 2, 4] == [... | FAILED test_solution.py::test_shortest_path_bfs_complex - assert [1, 2, 4, 5]... | 2 failed, 6 passed in 0.07s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_c9b7b703103e",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_count_unival_subtrees_all_same_values - assert ... | FAILED test_solution.py::test_count_unival_subtrees_complex - assert 4 == 6 | 2 failed, 4 passed in 0.05s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_925b39dfd7ef",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 5,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_process_order_rounding - AssertionError: assert... | FAILED test_solution.py::test_process_order_multiple_items - AssertionError: ... | 4 failed, 1 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_c55b7b0527c4",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 3,
+        "num_assertions": 18,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_930dd369749b",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_218b52029e7a",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 12,
+        "num_assertions": 14,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_767a0ed8206e",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 6,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_event_organizer_get_schedule - AssertionError: ... | 1 failed, 4 passed in 0.05s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_04eb1363d631",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 15,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_calculate_invalid_expression - Failed: DID NOT ... | 1 failed, 6 passed in 0.09s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_dca49a3e44d7",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 9,
+        "num_assertions": 8,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_remove_even_indices_unicode - AssertionError: a... | FAILED test_solution.py::test_remove_even_indices_with_digits - AssertionErro... | 5 failed, 4 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_382e3daa7267",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 13,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_canPartitionKSubsets_success_simple - assert Fa... | FAILED test_solution.py::test_canPartitionKSubsets_boundary_k - assert False ... | 2 failed, 5 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_c5cbc0eef01a",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 9,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_f6079022ffd1",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 11,
+        "num_assertions": 14,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_complex_valid_sequence - assert False is True | FAILED test_solution.py::test_duplicate_values - assert True is False | 5 failed, 6 passed in 0.10s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_7b49d254b1c0",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 11,
+        "num_assertions": 15,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_large_keys - TypeError: not all arguments conve... | FAILED test_solution.py::test_repeated_keys - TypeError: not all arguments co... | 10 failed, 1 passed in 0.12s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_ddd4e2cdcce4",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 12,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_multiple_disjoint_chains - AssertionError: asse... | 1 failed, 6 passed in 0.10s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_f91fd7415327",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 15,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_clear_bit - assert 12 == 8 | FAILED test_solution.py::test_update_bit - assert 10 == 8 | 3 failed, 1 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_f025591ca050",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_sum_sub_squares_positive_values - assert [[12, ... | FAILED test_solution.py::test_sum_sub_squares_large_k - assert [[14, 18, 22].... | 5 failed, 1 passed in 0.07s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_f72965fbbda7",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 14,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_is_rotation_right_rotation - AssertionError: as... | FAILED test_solution.py::test_is_rotation_unicode - AssertionError: assert Fa... | 3 failed, 4 passed in 0.09s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_5cbaeca0efca",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_618be4b0666d",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 12,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_60ea827b502f",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 8,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_max_difference_random_size_error - Failed: DID ... | 1 failed, 6 passed in 0.06s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_79f670e57710",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 22,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_parse_exact_same_as_example - AssertionError: a... | FAILED test_solution.py::test_parse_invalid_format_raises - Failed: DID NOT R... | 5 failed, 3 passed in 0.10s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_6b5d540c8f2d",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 11,
+        "num_assertions": 11,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 1,
+        "mutation_score": 20.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_8f92ea1ec1d6",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 6,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_find_closest_leaf_deeper - assert 5 == 4 | FAILED test_solution.py::test_find_closest_leaf_target_is_leaf - assert 3 == 2 | 3 failed, 4 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_3d11567173b4",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 9,
+        "num_assertions": 24,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_htlc_resolve_incorrect_secret - NameError: name... | FAILED test_solution.py::test_onion_routing_single_hop - NameError: name 'ali... | 4 failed, 5 passed in 0.11s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_b5d6e3fe3879",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 10,
+        "num_assertions": 14,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_bubble_sort_with_callback - TypeError: test_bub... | 1 failed, 9 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_eb7141bee758",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 9,
+        "num_assertions": 17,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_different_characters_require_addition - Asserti... | FAILED test_solution.py::test_unicode_and_mixed_cases - AssertionError: asser... | 3 failed, 6 passed in 0.10s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_0fc78c907501",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 9,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_powers_of_two_large_n - TypeError: object of ty... | 1 failed, 4 passed in 0.05s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_05ae410bce49",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 3,
+        "num_assertions": 6,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_314328a13183",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 12,
+        "num_assertions": 11,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_can_visit_all_rooms_complex_graph - IndexError:... | FAILED test_solution.py::test_can_visit_all_rooms_boundary_values - IndexErro... | 8 failed, 4 passed in 0.10s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_407e7df0d1c8",
+      "subset": "Data_Structure",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 8,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_top_left_invert - assert [[1, 3], [2, 4]] == [[... | FAILED test_solution.py::test_matrix_determinant_2x2 - NameError: name 'a' is... | 2 failed, 6 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_2993062477cd",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 17,
+        "num_assertions": 20,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_encrypt_boundary_alphabet - AssertionError: ass... | FAILED test_solution.py::test_encrypt_invalid_bounds_raises - Failed: DID NOT... | 2 failed, 15 passed in 0.13s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_5a4804d55ac2",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 14,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_two_swaps_needed - AssertionError: assert True ... | FAILED test_solution.py::test_more_than_two_mismatches - AssertionError: asse... | 2 failed, 5 passed in 0.07s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_2de7f525cad1",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": false,
+        "imports_solution": false,
+        "num_test_functions": 0,
+        "num_assertions": 0,
+        "passed": false,
+        "timed_out": false,
+        "return_code": -1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "SyntaxError: invalid syntax (<unknown>, line 39)",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_c1e4cfc9e6d2",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 1,
+        "num_assertions": 9,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_acd870f3dc2f",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 4,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 94.74,
+        "branch_coverage": 87.5,
+        "mutants_total": 4,
+        "mutants_killed": 2,
+        "mutation_score": 50.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_8d2c3ffe2c52",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 9,
+        "num_assertions": 9,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_mixed_water_and_islands - AssertionError: asser... | FAILED test_solution.py::test_boundary_conditions - AssertionError: assert 5 ... | 2 failed, 7 passed in 0.07s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_e51fe3d2b91e",
+      "subset": "Docs",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 10,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_process_numbers_negative - assert [-4, 9] == [4... | 1 failed, 7 passed in 0.07s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_c3fc6253244d",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 14,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_can_permute_duplicate_values - assert False is ... | 1 failed, 7 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_a76e652559b7",
+      "subset": "Leetcode",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 19,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "FAILED test_solution.py::test_boundary_conditions - assert 0 == 2 | FAILED test_solution.py::test_random_cases - assert 0 == 1 | 4 failed, 4 passed in 0.10s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_c3cb0dedd8c7",
+      "subset": "Apps",
+      "metrics": {
+        "syntax_valid": false,
+        "imports_solution": false,
+        "num_test_functions": 0,
+        "num_assertions": 0,
+        "passed": false,
+        "timed_out": false,
+        "return_code": -1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "SyntaxError: unmatched ')' (<unknown>, line 27)",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_12c92ea2172e",
+      "subset": "Algorithm",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 12,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_44f563e2bde1",
+      "subset": "Taco",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 9,
+        "num_assertions": 7,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_f05b6dba6ba5",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 5,
+        "num_assertions": 22,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_priorityqueue_basic_operations - IndexError: pe... | 1 failed, 4 passed in 0.08s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_4c3ce70564a1",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 7,
+        "num_assertions": 8,
+        "passed": true,
+        "timed_out": false,
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_bced933e79c9",
+      "subset": "Prefill",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 4,
+        "num_assertions": 8,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 2,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "ERROR test_solution.py | !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!! | 1 error in 0.27s",
+        "extra": {}
+      }
+    },
+    {
+      "id": "kodcode_a9619398c105",
+      "subset": "Filter",
+      "metrics": {
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 8,
+        "num_assertions": 12,
+        "passed": false,
+        "timed_out": false,
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_reset_resets_state_and_battery - assert 50 == 100 | 1 failed, 7 passed in 0.08s",
+        "extra": {}
+      }
+    }
+  ]
+}
