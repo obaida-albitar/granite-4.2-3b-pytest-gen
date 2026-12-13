@@ -99,8 +99,8 @@ On 2026-12-10 all three base `ibm-granite/granite-4.2-3b` baselines (150 test ex
 - `base_thinking`: Improved pass rate over zero-shot (`21.3%` vs `16.0%`), but spent an average of `1756.7` tokens (`36.56s` latency) on `<think>` reasoning: `82/150` (`54.7%`) hit the `max_new_tokens=2048` cap (`55` of which failed syntax), and `57/150` (`38.0%`) were syntax-invalid overall (`62.0%` syntax valid), yielding `11.9%` e2e mutation kill. This strongly motivates non-thinking completion-only QLoRA fine-tuning in Phase 4.
 
 ### Phase 4: Full QLoRA Fine-Tune + Local Evaluation
-- **Status:** `[ ]`
-- **Where / Time / Cost:** Colab `L4` + Local CPU | ~35–50 min | `~6–10` Colab units
+- **Status:** `[x]` Completed 2026-12-11.
+- **Where / Time / Cost:** Colab `L4` + Local CPU | `8.24` Colab units total (`4.83` completed run + `3.41` earlier OAuth-blocked attempts; `0` active sessions confirmed)
 - **Commands:**
   ```bash
   ./scripts/run_on_colab.sh train
@@ -114,6 +114,10 @@ On 2026-12-10 all three base `ibm-granite/granite-4.2-3b` baselines (150 test ex
   - `outputs/granite-4.2-3b-pytest-lora/training_loss_curve.png`
   - `results/finetuned_lora.jsonl` & `results/finetuned_lora_metrics.json`
   - Updated `results/benchmark_summary.md`, `PROGRESS.md` + Git commit
+
+On 2026-12-11 full 2-epoch QLoRA fine-tuning and zero-shot test prediction generation completed on Colab `L4` and were evaluated locally across all 150 test examples:
+- **Training (`outputs/granite-4.2-3b-pytest-lora/training_metrics.json`):** `NVIDIA L4` (`torch.bfloat16`), `2,000` train / `150` val examples, `2.0` epochs / `250` steps, `elapsed_sec=3998.8s`, `train_loss=0.1840`, best `eval_loss=0.2122` at step 100 (`0.2143` at step 250). Note: `colab drivemount` exited 0 with `ValueError: mount failed`, so training checkpoints, 150 test predictions, adapter weights, and loss curve ran locally on the VM and downloaded cleanly.
+- **Local Evaluation (`finetuned_lora`):** `96.0%` syntax valid (`144/150`), `96.0%` `imports_solution`, **`34.7%` pass rate** (+8.0 pp over `base_fewshot`, +18.7 pp over `base_zeroshot`), `34.3%` line cov (`99.05%` on passing suites), `33.8%` branch cov, **`21.8%` e2e mutation kill** (`76.26%` on passing suites), `21.62s` avg latency, `395.9` avg generated tokens.
 
 ### Phase 5: Hugging Face Hub Publish, Optional GGUF (`Q4_K_M`), & Portfolio Polish
 - **Status:** `[ ]`
@@ -146,7 +150,8 @@ On 2026-12-10 all three base `ibm-granite/granite-4.2-3b` baselines (150 test ex
 | Phase 2 (Smoke Test) | 2026-12-08 | Colab `L4` | `200.00` | `199.42` | `0.58` | `0` | Balance change across attempts. One-shot run verified at step 10 with 5/5 suites parsed. |
 | Phase 3 (`baseline`: `base_zeroshot` + `base_fewshot`) | 2026-12-10 | Colab `L4` | `199.19` | `195.55` | `3.64` | `0` | Pre-Phase 3 balance was `199.19` after delayed Phase 2 settlement. Generated 150 + 150 predictions. |
 | Phase 3 (`baseline-thinking`: `base_thinking`) | 2026-12-10 | Colab `L4` | `195.55` | `191.87` | `3.68` | `0` | Generated 150 `<think>` predictions; total Phase 3 spend `7.32` units, `0` active sessions confirmed via `.venv/bin/colab sessions`. |
-| Phase 4 (`train` / `resume-train`) | — | Colab `L4` | — | — | — | — | Pending |
+| Phase 4 (`train` — OAuth-blocked attempts) | 2026-12-11 | Colab `L4` | `191.87` | `188.46` | `3.41` | `0` | Two OAuth-blocked attempts stopped cleanly (`colab drivemount` requires human TTY/10-min window). |
+| Phase 4 (`train` — completed) | 2026-12-11 | Colab `L4` | `188.46` | `183.63` | `4.83` | `0` | Full 2-epoch QLoRA training (`3998.8s`) + 150 zero-shot test predictions + adapter/metrics download; `0` active sessions confirmed. |
 | Phase 5 (Publish / Optional GGUF) | — | Local / Optional | — | — | — | — | Pending |
 
 ---
@@ -165,7 +170,7 @@ On 2026-12-10 all three base `ibm-granite/granite-4.2-3b` baselines (150 test ex
 | `base_zeroshot` | 76.7% | 16.0% | 16.0% | 15.7% | 11.7% | 17.59s | 802.1 |
 | `base_fewshot` | 94.7% | 26.7% | 26.6% | 26.5% | 19.7% | 14.87s | 564.0 |
 | `base_thinking` | 62.0% | 21.3% | 21.0% | 20.8% | 11.9% | 36.56s | 1756.7 |
-| `finetuned_lora` | — | — | — | — | — | — | — |
+| `finetuned_lora` | 96.0% | 34.7% | 34.3% | 33.8% | 21.8% | 21.62s | 395.9 |
 
 ---
 
@@ -187,7 +192,9 @@ Run these checks at the start of any new conversation before continuing:
    - Phase 2 complete -> `results/smoke_preds.jsonl`
    - Phase 3 complete -> `results/base_{zeroshot,fewshot,thinking}.jsonl` and `results/base_*_metrics.json`
    - Phase 4 complete -> `outputs/granite-4.2-3b-pytest-lora/final_adapter/`, `training_metrics.json`, `training_loss_curve.png`, `results/finetuned_lora.jsonl`
-4. **Resume at Phase 4** with `./scripts/run_on_colab.sh train` (or `./scripts/run_on_colab.sh resume-train` if interrupted), followed by local evaluation against all 3 Phase 3 baselines + `finetuned_lora`:
+4. **Resume at Phase 5** (Publish / Optional GGUF) by exporting and pushing the LoRA adapter + Model Card to Hugging Face Hub, optionally merging 16-bit weights for GGUF (`Q4_K_M`), and updating `README.md`:
    ```bash
-   .venv/bin/python -m scripts.evaluate --predictions results/base_zeroshot.jsonl results/base_fewshot.jsonl results/base_thinking.jsonl results/finetuned_lora.jsonl
+   .venv/bin/python -m scripts.export_model --push
+   # Optional 16-bit local merge before GGUF Q4_K_M conversion:
+   # .venv/bin/python -m scripts.export_model --merge-local-dir outputs/granite-4.2-3b-pytest-merged
    ```
