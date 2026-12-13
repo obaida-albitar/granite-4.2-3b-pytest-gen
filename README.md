@@ -1,5 +1,9 @@
 # Granite 4.2 3B — Automated Python `pytest` Generator
 
+[![CI](https://github.com/obaida-albitar/granite-4.2-3b-pytest-gen/actions/workflows/ci.yml/badge.svg)](https://github.com/obaida-albitar/granite-4.2-3b-pytest-gen/actions/workflows/ci.yml)
+[![Hugging Face Model](https://img.shields.io/badge/Hugging%20Face-granite--4.2--3b--pytest--gen-yellow)](https://huggingface.co/obaida-albitar/granite-4.2-3b-pytest-gen)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 Fine-tuning **IBM Granite 4.2 3B** (`ibm-granite/granite-4.2-3b`, Apache 2.0) with 4-bit NF4 QLoRA on Google Colab to specialize a compact, locally deployable model in generating runnable, high-coverage Python `pytest` test suites.
 
 - **Published LoRA Adapter & Model Card:** [obaida-albitar/granite-4.2-3b-pytest-gen](https://huggingface.co/obaida-albitar/granite-4.2-3b-pytest-gen)
@@ -22,6 +26,8 @@ General small models often generate unit tests that look plausible on screen but
 
 ```text
 fine-tune/
+├── .github/workflows/ci.yml             # GitHub Actions CI (syntax, shell, & pytest checks)
+├── LICENSE                              # Apache 2.0 license
 ├── config.yaml                          # Central config (model, dataset gates, LoRA, training, eval)
 ├── .env.example                         # Template for optional local/Colab tokens (HF_TOKEN, WANDB_API_KEY)
 ├── pyproject.toml                       # Package & pytest/ruff/mypy configuration
