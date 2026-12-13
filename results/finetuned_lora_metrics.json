@@ -3,19 +3,19 @@
     "run_name": "finetuned_lora",
     "num_examples": 150,
     "num_mutable_examples": 129,
-    "syntax_valid_pct": 96.0,
-    "imports_solution_pct": 96.0,
-    "pass_rate_pct": 34.0,
-    "line_coverage_pct": 33.67,
-    "branch_coverage_pct": 33.14,
-    "line_coverage_passing_pct": 99.03,
-    "mutation_score_e2e_pct": 26.29,
-    "mutation_score_passing_pct": 82.72,
-    "mutation_score_e2e_micro_pct": 23.31,
-    "mutation_score_passing_micro_pct": 80.88,
-    "avg_test_functions": 5.27,
-    "avg_latency_sec": 21.62,
-    "avg_generated_tokens": 395.9
+    "syntax_valid_pct": 94.67,
+    "imports_solution_pct": 94.67,
+    "pass_rate_pct": 32.67,
+    "line_coverage_pct": 32.37,
+    "branch_coverage_pct": 31.93,
+    "line_coverage_passing_pct": 99.09,
+    "mutation_score_e2e_pct": 25.59,
+    "mutation_score_passing_pct": 84.66,
+    "mutation_score_e2e_micro_pct": 22.46,
+    "mutation_score_passing_micro_pct": 83.46,
+    "avg_test_functions": 5.24,
+    "avg_latency_sec": 22.21,
+    "avg_generated_tokens": 395.8
   },
   "examples": [
     {
@@ -24,8 +24,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 4,
-        "num_assertions": 4,
+        "num_test_functions": 5,
+        "num_assertions": 5,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -34,7 +34,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_generate_grid_basic - assert [[1, 1, 1, 1]... [... | FAILED test_solution.py::test_generate_grid_with_extra_rows - assert [[1, 1, ... | 2 failed, 2 passed in 0.04s",
+        "error_summary": "FAILED test_solution.py::test_generate_grid_with_extra_rows - assert [[1, 1, ... | FAILED test_solution.py::test_generate_grid_multiple_types - assert [[1, 1, 1... | 3 failed, 2 passed in 0.04s",
         "extra": {}
       }
     },
@@ -54,7 +54,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_four_elements - assert 3 == 2 | FAILED test_solution.py::test_five_elements - assert 5 == 4 | 3 failed, 3 passed in 0.07s",
+        "error_summary": "FAILED test_solution.py::test_four_elements - assert 3 == 2 | FAILED test_solution.py::test_five_elements - assert 5 == 4 | 3 failed, 3 passed in 0.06s",
         "extra": {}
       }
     },
@@ -64,17 +64,17 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 8,
+        "num_test_functions": 9,
         "num_assertions": 9,
-        "passed": true,
+        "passed": false,
         "timed_out": false,
-        "return_code": 0,
-        "line_coverage": 100.0,
-        "branch_coverage": 100.0,
-        "mutants_total": 5,
-        "mutants_killed": 2,
-        "mutation_score": 40.0,
-        "error_summary": "",
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_non_palindrome_with_mixed_case_and_punctuation | 1 failed, 8 passed in 0.05s",
         "extra": {}
       }
     },
@@ -114,7 +114,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_player2_wins - AssertionError: assert 'Player 1... | 1 failed, 3 passed in 0.04s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_player2_wins - AssertionError: assert 'Player 1... | 1 failed, 3 passed in 0.06s",
         "extra": {}
       }
     },
@@ -134,7 +134,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_transform_and_reencode_partial_transformation | FAILED test_solution.py::test_transform_and_reencode_with_different_encodings | 3 failed, 2 passed in 0.05s",
+        "error_summary": "FAILED test_solution.py::test_transform_and_reencode_partial_transformation | FAILED test_solution.py::test_transform_and_reencode_different_encodings - As... | 4 failed, 1 passed in 0.05s",
         "extra": {}
       }
     },
@@ -164,8 +164,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 6,
-        "num_assertions": 6,
+        "num_test_functions": 8,
+        "num_assertions": 8,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -174,7 +174,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_case_1 - assert [6] == [3] | FAILED test_solution.py::test_case_6 - assert [6, 8] == [3, 8] | 2 failed, 4 passed in 0.04s",
+        "error_summary": "FAILED test_solution.py::test_case_6 - assert [3] == [2] | FAILED test_solution.py::test_case_7 - assert [3] == [2] | 3 failed, 5 passed in 0.06s",
         "extra": {}
       }
     },
@@ -202,19 +202,19 @@
       "id": "kodcode_8be0fc2044d0",
       "subset": "Docs",
       "metrics": {
-        "syntax_valid": false,
-        "imports_solution": false,
-        "num_test_functions": 0,
-        "num_assertions": 0,
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 1,
+        "num_assertions": 7,
         "passed": false,
         "timed_out": false,
-        "return_code": -1,
+        "return_code": 1,
         "line_coverage": 0.0,
         "branch_coverage": 0.0,
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "SyntaxError: closing parenthesis '}' does not match opening parenthesis '[' (<unknown>, line 10)",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_process_unicode_strings - AssertionError: asser... | 1 failed in 0.02s",
         "extra": {}
       }
     },
@@ -254,7 +254,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_print_counts - UnboundLocalError: cannot access... | 1 failed, 4 passed in 0.03s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_print_counts - UnboundLocalError: cannot access... | 1 failed, 4 passed in 0.04s",
         "extra": {}
       }
     },
@@ -274,7 +274,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_min_edit_distance_example - AssertionError: ass... | FAILED test_solution.py::test_min_edit_distance_complex - AssertionError: ass... | 2 failed, 4 passed in 0.05s",
+        "error_summary": "FAILED test_solution.py::test_min_edit_distance_example - AssertionError: ass... | FAILED test_solution.py::test_min_edit_distance_complex - AssertionError: ass... | 2 failed, 4 passed in 0.04s",
         "extra": {}
       }
     },
@@ -294,7 +294,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_multiple_paths - assert [] == [[10], [5, 5]] | FAILED test_solution.py::test_complex_tree - assert [[1, 3, 6]] == [[1, 2, 7]... | 3 failed, 2 passed in 0.04s",
+        "error_summary": "FAILED test_solution.py::test_multiple_paths - assert [] == [[10], [5, 5]] | FAILED test_solution.py::test_complex_tree - assert [] == [[1, 2, 4], [1, 3, 6]] | 3 failed, 2 passed in 0.06s",
         "extra": {}
       }
     },
@@ -304,8 +304,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 5,
-        "num_assertions": 5,
+        "num_test_functions": 4,
+        "num_assertions": 6,
         "passed": false,
         "timed_out": false,
         "return_code": -1,
@@ -345,16 +345,16 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 4,
-        "num_assertions": 17,
-        "passed": false,
+        "num_assertions": 6,
+        "passed": true,
         "timed_out": false,
-        "return_code": 1,
-        "line_coverage": 0.0,
-        "branch_coverage": 0.0,
-        "mutants_total": 0,
-        "mutants_killed": 0,
-        "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_cart_str - AssertionError: assert 'Cart contain... | 1 failed, 3 passed in 0.04s",
+        "return_code": 0,
+        "line_coverage": 90.91,
+        "branch_coverage": 83.33,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
         "extra": {}
       }
     },
@@ -364,8 +364,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 6,
-        "num_assertions": 6,
+        "num_test_functions": 5,
+        "num_assertions": 5,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -374,7 +374,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_multiple_sets - ValueError: invalid literal for... | FAILED test_solution.py::test_empty_input - ValueError: invalid literal for i... | 4 failed, 2 passed in 0.03s",
+        "error_summary": "FAILED test_solution.py::test_multiple_task_sets - ValueError: invalid litera... | FAILED test_solution.py::test_complex_case - ValueError: invalid literal for ... | 4 failed, 1 passed in 0.03s",
         "extra": {}
       }
     },
@@ -384,8 +384,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 3,
-        "num_assertions": 7,
+        "num_test_functions": 5,
+        "num_assertions": 11,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -394,7 +394,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_filter_strings_with_a - AssertionError: assert ... | FAILED test_solution.py::test_filter_strings_with_a_mixed_case - AssertionErr... | 2 failed, 1 passed in 0.03s",
+        "error_summary": "FAILED test_solution.py::test_filter_strings_with_a - AssertionError: assert ... | FAILED test_solution.py::test_filter_strings_without_a - AssertionError: asse... | 2 failed, 3 passed in 0.05s",
         "extra": {}
       }
     },
@@ -425,7 +425,7 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 3,
-        "num_assertions": 29,
+        "num_assertions": 40,
         "passed": true,
         "timed_out": false,
         "return_code": 0,
@@ -454,7 +454,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_rotate_array_large_rotation - assert [3, 1, 2] ... | FAILED test_solution.py::test_rotate_array_multiple_elements - assert [7, 4, ... | 2 failed, 5 passed in 0.06s",
+        "error_summary": "FAILED test_solution.py::test_rotate_array_large_rotation - assert [3, 1, 2] ... | FAILED test_solution.py::test_rotate_array_multiple_elements - assert [7, 4, ... | 2 failed, 5 passed in 0.05s",
         "extra": {}
       }
     },
@@ -465,7 +465,7 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 4,
-        "num_assertions": 26,
+        "num_assertions": 23,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -474,7 +474,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_connect_three_levels - assert <solution.TreeNod... | FAILED test_solution.py::test_connect_complex_tree - assert <solution.TreeNod... | 3 failed, 1 passed in 0.06s",
+        "error_summary": "FAILED test_solution.py::test_connect_three_levels - AttributeError: 'NoneTyp... | FAILED test_solution.py::test_connect_complex_tree - AttributeError: 'NoneTyp... | 2 failed, 2 passed in 0.07s",
         "extra": {}
       }
     },
@@ -494,7 +494,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "SyntaxError: unterminated string literal (detected at line 42) (<unknown>, line 42)",
+        "error_summary": "SyntaxError: unterminated string literal (detected at line 13) (<unknown>, line 13)",
         "extra": {}
       }
     },
@@ -504,8 +504,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 9,
-        "num_assertions": 9,
+        "num_test_functions": 8,
+        "num_assertions": 8,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -514,7 +514,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_negative_price - assert -25 == -100 | FAILED test_solution.py::test_negative_quantity - assert -100 == -50 | 6 failed, 3 passed in 0.06s",
+        "error_summary": "FAILED test_solution.py::test_negative_quantity - assert -10 == 0 | FAILED test_solution.py::test_zero_price - assert 40 == 0 | 3 failed, 5 passed in 0.06s",
         "extra": {}
       }
     },
@@ -574,7 +574,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_fibonacci_large_number - assert 514229 == 832040 | FAILED test_solution.py::test_fibonacci_edge_cases - assert 7778742049 == 121393 | 2 failed, 2 passed in 0.04s",
+        "error_summary": "FAILED test_solution.py::test_fibonacci_large_number - assert 514229 == 832040 | FAILED test_solution.py::test_fibonacci_edge_cases - assert 7778742049 == 121393 | 2 failed, 2 passed in 0.05s",
         "extra": {}
       }
     },
@@ -594,7 +594,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_all_ropes_same_length - assert 16 == 12 | FAILED test_solution.py::test_large_ropes - assert 8000000000 == 4000000000 | 3 failed, 3 passed in 0.03s",
+        "error_summary": "FAILED test_solution.py::test_all_ropes_same_length - assert 24 == 20 | FAILED test_solution.py::test_large_ropes - assert 5000000000 == 3000000000 | 3 failed, 3 passed in 0.04s",
         "extra": {}
       }
     },
@@ -634,7 +634,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_large_number_of_levels - AssertionError: assert... | FAILED test_solution.py::test_mixed_test_cases - AssertionError: assert ['*',... | 4 failed, 1 passed in 0.03s",
+        "error_summary": "FAILED test_solution.py::test_large_number_of_levels - AssertionError: assert... | FAILED test_solution.py::test_mixed_test_cases - AssertionError: assert ['*',... | 4 failed, 1 passed in 0.04s",
         "extra": {}
       }
     },
@@ -674,7 +674,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_disjoint_islands - assert 1 == 5 | 1 failed, 4 passed in 0.05s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_disjoint_islands - assert 1 == 5 | 1 failed, 4 passed in 0.03s",
         "extra": {}
       }
     },
@@ -694,7 +694,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_negative_cycle - AssertionError: assert (True, ... | 1 failed, 4 passed in 0.04s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_negative_cycle - AssertionError: assert (True, ... | 1 failed, 4 passed in 0.05s",
         "extra": {}
       }
     },
@@ -754,7 +754,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_find_min_value_coordinates_mixed_values - asser... | 1 failed, 5 passed in 0.05s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_find_min_value_coordinates_mixed_values - asser... | 1 failed, 5 passed in 0.04s",
         "extra": {}
       }
     },
@@ -774,7 +774,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_large_numbers - assert [1000000000] == [1000000... | 1 failed, 6 passed in 0.03s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_large_numbers - assert [1000000000] == [1000000... | 1 failed, 6 passed in 0.04s",
         "extra": {}
       }
     },
@@ -784,8 +784,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 7,
-        "num_assertions": 22,
+        "num_test_functions": 6,
+        "num_assertions": 12,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -794,7 +794,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_large_numbers - MemoryError | FAILED test_solution.py::test_target_zero - assert False == True | 3 failed, 4 passed in 0.07s",
+        "error_summary": "FAILED test_solution.py::test_no_combination - assert True == False | FAILED test_solution.py::test_large_numbers - MemoryError | 2 failed, 4 passed in 0.06s",
         "extra": {}
       }
     },
@@ -934,7 +934,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_increasing_heights - assert 6 == 10 | FAILED test_solution.py::test_mixed_heights - assert 21 == 18 | 3 failed, 4 passed in 0.04s",
+        "error_summary": "FAILED test_solution.py::test_increasing_heights - assert 6 == 10 | FAILED test_solution.py::test_mixed_heights - assert 21 == 18 | 3 failed, 4 passed in 0.06s",
         "extra": {}
       }
     },
@@ -954,7 +954,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_print_even_numbers_single_even - AttributeError... | FAILED test_solution.py::test_print_even_numbers_single_odd - AttributeError:... | 6 failed in 0.04s",
+        "error_summary": "FAILED test_solution.py::test_print_even_numbers_single_even - AttributeError... | FAILED test_solution.py::test_print_even_numbers_single_odd - AttributeError:... | 6 failed in 0.05s",
         "extra": {}
       }
     },
@@ -1014,7 +1014,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_same_length_strings - AssertionError: assert 0 ... | FAILED test_solution.py::test_different_length_strings - AssertionError: asse... | 3 failed, 4 passed in 0.05s",
+        "error_summary": "FAILED test_solution.py::test_multiple_possible_transformations - AssertionEr... | FAILED test_solution.py::test_different_length_strings - AssertionError: asse... | 2 failed, 5 passed in 0.03s",
         "extra": {}
       }
     },
@@ -1034,7 +1034,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_max_discount_out_of_bounds - IndexError: list i... | FAILED test_solution.py::test_max_discount_empty_range - IndexError: list ind... | 3 failed, 2 passed in 0.05s",
+        "error_summary": "FAILED test_solution.py::test_max_discount_out_of_bounds - IndexError: list i... | FAILED test_solution.py::test_max_discount_empty_range - IndexError: list ind... | 3 failed, 2 passed in 0.07s",
         "extra": {}
       }
     },
@@ -1054,7 +1054,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_no_flow_to_ocean - assert [[0, 4], [1, ..., [4,... | FAILED test_solution.py::test_large_matrix - assert [[0, 200], [0...[0, 205],... | 2 failed, 3 passed in 0.06s",
+        "error_summary": "FAILED test_solution.py::test_all_same_height - TypeError: unhashable type: '... | FAILED test_solution.py::test_large_matrix - RecursionError: maximum recursio... | 4 failed, 1 passed in 0.17s",
         "extra": {}
       }
     },
@@ -1062,19 +1062,19 @@
       "id": "kodcode_dbeb55b661dd",
       "subset": "Leetcode",
       "metrics": {
-        "syntax_valid": false,
-        "imports_solution": false,
-        "num_test_functions": 0,
-        "num_assertions": 0,
+        "syntax_valid": true,
+        "imports_solution": true,
+        "num_test_functions": 9,
+        "num_assertions": 9,
         "passed": false,
         "timed_out": false,
-        "return_code": -1,
+        "return_code": 1,
         "line_coverage": 0.0,
         "branch_coverage": 0.0,
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "SyntaxError: unterminated string literal (detected at line 19) (<unknown>, line 19)",
+        "error_summary": "FAILED test_solution.py::test_robot_facing_west - AssertionError: assert Fals... | FAILED test_solution.py::test_robot_long_instructions - AssertionError: asser... | 6 failed, 3 passed in 0.69s",
         "extra": {}
       }
     },
@@ -1114,7 +1114,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_run_length_encoding_single_character - Assertio... | 1 failed, 5 passed in 0.03s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_run_length_encoding_single_character - Assertio... | 1 failed, 5 passed in 0.04s",
         "extra": {}
       }
     },
@@ -1134,7 +1134,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_group_anagrams_mixed_case - AssertionError: ass... | 1 failed, 4 passed in 0.03s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_group_anagrams_mixed_case - AssertionError: ass... | 1 failed, 4 passed in 0.04s",
         "extra": {}
       }
     },
@@ -1144,8 +1144,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 7,
-        "num_assertions": 7,
+        "num_test_functions": 6,
+        "num_assertions": 6,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -1154,7 +1154,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_top_k_average_negative_scores - assert -2.0 == ... | 1 failed, 6 passed in 0.05s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_top_k_average_with_negative_scores - assert -2.... | 1 failed, 5 passed in 0.03s",
         "extra": {}
       }
     },
@@ -1194,7 +1194,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_single_row - AssertionError: assert [['C', 'X',... | FAILED test_solution.py::test_single_column - AssertionError: assert [['C', '... | 4 failed, 1 passed in 0.05s",
+        "error_summary": "FAILED test_solution.py::test_single_row - AssertionError: assert [['C', 'X',... | FAILED test_solution.py::test_single_column - AssertionError: assert [['C', '... | 4 failed, 1 passed in 0.04s",
         "extra": {}
       }
     },
@@ -1246,15 +1246,15 @@
         "imports_solution": true,
         "num_test_functions": 7,
         "num_assertions": 7,
-        "passed": false,
+        "passed": true,
         "timed_out": false,
-        "return_code": 1,
-        "line_coverage": 0.0,
-        "branch_coverage": 0.0,
-        "mutants_total": 0,
-        "mutants_killed": 0,
-        "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_example_case - assert 5 == 8 | FAILED test_solution.py::test_mixed_elements - assert 4 == 7 | 2 failed, 5 passed in 0.04s",
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 5,
+        "mutation_score": 100.0,
+        "error_summary": "",
         "extra": {}
       }
     },
@@ -1265,16 +1265,16 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 5,
-        "num_assertions": 6,
-        "passed": true,
+        "num_assertions": 5,
+        "passed": false,
         "timed_out": false,
-        "return_code": 0,
-        "line_coverage": 100.0,
-        "branch_coverage": 100.0,
-        "mutants_total": 2,
-        "mutants_killed": 2,
-        "mutation_score": 100.0,
-        "error_summary": "",
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_classify_nearest_neighbor_empty_training_set - ... | 1 failed, 4 passed in 0.05s",
         "extra": {}
       }
     },
@@ -1314,7 +1314,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_segment_tree_query - assert 16 == 13 | FAILED test_solution.py::test_segment_tree_edge_cases - assert 39 == 49 | 3 failed, 1 passed in 0.04s",
+        "error_summary": "FAILED test_solution.py::test_segment_tree_query - assert 16 == 13 | FAILED test_solution.py::test_segment_tree_edge_cases - assert 39 == 49 | 3 failed, 1 passed in 0.05s",
         "extra": {}
       }
     },
@@ -1334,7 +1334,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_no_mines - assert [[0, 0, 0], [...0], [0, 0, 0]... | FAILED test_solution.py::test_random_placement - assert [[3, -1, -1, ...2, -1... | 2 failed, 3 passed in 0.07s",
+        "error_summary": "FAILED test_solution.py::test_no_mines - assert [[0, 0, 0], [...0], [0, 0, 0]... | FAILED test_solution.py::test_random_placement - assert [[-1, -1, -1,...0, 2,... | 2 failed, 3 passed in 0.07s",
         "extra": {}
       }
     },
@@ -1394,7 +1394,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_complex_maze_no_path - TypeError: 'str' object ... | 1 failed, 6 passed in 0.12s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_complex_maze_no_path - TypeError: 'str' object ... | 1 failed, 6 passed in 0.10s",
         "extra": {}
       }
     },
@@ -1434,7 +1434,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_min_moves_mixed_characters - AssertionError: as... | FAILED test_solution.py::test_min_moves_longer_string - AssertionError: asser... | 2 failed, 4 passed in 0.03s",
+        "error_summary": "FAILED test_solution.py::test_min_moves_mixed_characters - AssertionError: as... | FAILED test_solution.py::test_min_moves_longer_string - AssertionError: asser... | 2 failed, 4 passed in 0.05s",
         "extra": {}
       }
     },
@@ -1454,7 +1454,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_capitalize_with_mixed_case - AssertionError: as... | 1 failed, 7 passed in 0.05s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_capitalize_with_mixed_case - AssertionError: as... | 1 failed, 7 passed in 0.06s",
         "extra": {}
       }
     },
@@ -1464,13 +1464,13 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 5,
-        "num_assertions": 23,
+        "num_test_functions": 4,
+        "num_assertions": 12,
         "passed": true,
         "timed_out": false,
         "return_code": 0,
-        "line_coverage": 86.42,
-        "branch_coverage": 80.0,
+        "line_coverage": 83.95,
+        "branch_coverage": 73.33,
         "mutants_total": 5,
         "mutants_killed": 2,
         "mutation_score": 40.0,
@@ -1485,7 +1485,7 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 5,
-        "num_assertions": 24,
+        "num_assertions": 22,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -1494,7 +1494,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_wildcard_search - AssertionError: assert False ... | FAILED test_solution.py::test_multiple_words - AssertionError: assert False =... | 2 failed, 3 passed in 0.11s",
+        "error_summary": "FAILED test_solution.py::test_wildcard_search - AssertionError: assert False ... | FAILED test_solution.py::test_complex_wildcards - AssertionError: assert Fals... | 2 failed, 3 passed in 0.08s",
         "extra": {}
       }
     },
@@ -1514,7 +1514,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_all_same_character - AssertionError: assert {'a... | 1 failed, 5 passed in 0.03s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_all_same_character - AssertionError: assert {'a... | 1 failed, 5 passed in 0.04s",
         "extra": {}
       }
     },
@@ -1534,7 +1534,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_mixed_case - AssertionError: assert 10 == 9 | 1 failed, 5 passed in 0.04s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_mixed_case - AssertionError: assert 10 == 9 | 1 failed, 5 passed in 0.03s",
         "extra": {}
       }
     },
@@ -1585,7 +1585,7 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 7,
-        "num_assertions": 7,
+        "num_assertions": 8,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -1594,7 +1594,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_with_conflict - assert True == False | FAILED test_solution.py::test_same_start_end_times - assert True == False | 2 failed, 5 passed in 0.04s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_same_start_end_times - assert True == False | 1 failed, 6 passed in 0.05s",
         "extra": {}
       }
     },
@@ -1614,7 +1614,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_reverse_words_multiple_words - AssertionError: ... | FAILED test_solution.py::test_reverse_words_with_spaces - AssertionError: ass... | 3 failed, 4 passed in 0.06s",
+        "error_summary": "FAILED test_solution.py::test_reverse_words_multiple_words - AssertionError: ... | FAILED test_solution.py::test_reverse_words_with_spaces - AssertionError: ass... | 3 failed, 4 passed in 0.05s",
         "extra": {}
       }
     },
@@ -1624,17 +1624,17 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 6,
-        "num_assertions": 6,
-        "passed": false,
+        "num_test_functions": 7,
+        "num_assertions": 7,
+        "passed": true,
         "timed_out": false,
-        "return_code": 1,
-        "line_coverage": 0.0,
-        "branch_coverage": 0.0,
-        "mutants_total": 0,
-        "mutants_killed": 0,
-        "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_multiple_triplets - AssertionError: assert ['-1... | FAILED test_solution.py::test_mixed_signs - AssertionError: assert ['-3 1 2',... | 2 failed, 4 passed in 0.08s",
+        "return_code": 0,
+        "line_coverage": 90.0,
+        "branch_coverage": 85.0,
+        "mutants_total": 5,
+        "mutants_killed": 3,
+        "mutation_score": 60.0,
+        "error_summary": "",
         "extra": {}
       }
     },
@@ -1642,19 +1642,19 @@
       "id": "kodcode_0377c81f1fe9",
       "subset": "Docs",
       "metrics": {
-        "syntax_valid": true,
-        "imports_solution": true,
-        "num_test_functions": 9,
-        "num_assertions": 40,
+        "syntax_valid": false,
+        "imports_solution": false,
+        "num_test_functions": 0,
+        "num_assertions": 0,
         "passed": false,
         "timed_out": false,
-        "return_code": 1,
+        "return_code": -1,
         "line_coverage": 0.0,
         "branch_coverage": 0.0,
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_check - AssertionError: assert True == False | FAILED test_solution.py::test_set_slice - NameError: name 'Py' is not defined | 2 failed, 7 passed in 0.12s",
+        "error_summary": "SyntaxError: unterminated string literal (detected at line 69) (<unknown>, line 69)",
         "extra": {}
       }
     },
@@ -1734,7 +1734,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_min_jumps_no_jump_needed - assert 3 == 1 | 1 failed, 5 passed in 0.04s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_min_jumps_no_jump_needed - assert 3 == 1 | 1 failed, 5 passed in 0.05s",
         "extra": {}
       }
     },
@@ -1744,8 +1744,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 6,
-        "num_assertions": 6,
+        "num_test_functions": 7,
+        "num_assertions": 7,
         "passed": true,
         "timed_out": false,
         "return_code": 0,
@@ -1765,7 +1765,7 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 4,
-        "num_assertions": 10,
+        "num_assertions": 8,
         "passed": true,
         "timed_out": false,
         "return_code": 0,
@@ -1844,8 +1844,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 5,
-        "num_assertions": 5,
+        "num_test_functions": 6,
+        "num_assertions": 6,
         "passed": true,
         "timed_out": false,
         "return_code": 0,
@@ -1874,7 +1874,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_mixed_case_characters - AssertionError: assert ... | 1 failed, 8 passed in 0.04s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_mixed_case_characters - AssertionError: assert ... | 1 failed, 8 passed in 0.05s",
         "extra": {}
       }
     },
@@ -1884,8 +1884,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 8,
-        "num_assertions": 8,
+        "num_test_functions": 7,
+        "num_assertions": 7,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -1894,7 +1894,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_anagram_mixed_case - AssertionError: assert Fal... | 1 failed, 7 passed in 0.04s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_anagram_with_mixed_case - AssertionError: asser... | 1 failed, 6 passed in 0.04s",
         "extra": {}
       }
     },
@@ -1904,8 +1904,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 8,
-        "num_assertions": 8,
+        "num_test_functions": 5,
+        "num_assertions": 5,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -1914,7 +1914,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_single_house - IndexError: string index out of ... | 1 failed, 7 passed in 0.11s",
+        "error_summary": "FAILED test_solution.py::test_all_houses - AssertionError: assert 2 == 1 | FAILED test_solution.py::test_multiple_clusters - AssertionError: assert 3 == 4 | 3 failed, 2 passed in 0.03s",
         "extra": {}
       }
     },
@@ -1926,15 +1926,15 @@
         "imports_solution": true,
         "num_test_functions": 6,
         "num_assertions": 6,
-        "passed": true,
+        "passed": false,
         "timed_out": false,
-        "return_code": 0,
-        "line_coverage": 100.0,
-        "branch_coverage": 100.0,
-        "mutants_total": 5,
-        "mutants_killed": 3,
-        "mutation_score": 60.0,
-        "error_summary": "",
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_complex_valid_bst - assert False == True | 1 failed, 5 passed in 0.05s",
         "extra": {}
       }
     },
@@ -1944,8 +1944,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 6,
-        "num_assertions": 6,
+        "num_test_functions": 5,
+        "num_assertions": 5,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -1954,7 +1954,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_example_case - AssertionError: assert ['NO'] ==... | FAILED test_solution.py::test_multiple_cases - AssertionError: assert ['NO', ... | 2 failed, 4 passed in 0.05s",
+        "error_summary": "FAILED test_solution.py::test_example_case - AssertionError: assert ['NO'] ==... | FAILED test_solution.py::test_multiple_directions - AssertionError: assert ['... | 2 failed, 3 passed in 0.04s",
         "extra": {}
       }
     },
@@ -1974,7 +1974,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_mixed_characters - AssertionError: assert 9 == 7 | 1 failed, 4 passed in 0.03s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_mixed_characters - AssertionError: assert 9 == 7 | 1 failed, 4 passed in 0.05s",
         "extra": {}
       }
     },
@@ -1982,19 +1982,19 @@
       "id": "kodcode_31319d98a366",
       "subset": "Docs",
       "metrics": {
-        "syntax_valid": true,
-        "imports_solution": true,
-        "num_test_functions": 4,
-        "num_assertions": 12,
-        "passed": true,
+        "syntax_valid": false,
+        "imports_solution": false,
+        "num_test_functions": 0,
+        "num_assertions": 0,
+        "passed": false,
         "timed_out": false,
-        "return_code": 0,
-        "line_coverage": 100.0,
-        "branch_coverage": 92.86,
-        "mutants_total": 5,
-        "mutants_killed": 5,
-        "mutation_score": 100.0,
-        "error_summary": "",
+        "return_code": -1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "SyntaxError: unterminated string literal (detected at line 91) (<unknown>, line 91)",
         "extra": {}
       }
     },
@@ -2014,7 +2014,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_multipart_with_no_subject - assert 'From: sende... | FAILED test_solution.py::test_multipart_with_empty_subject - assert 'From: se... | 4 failed in 0.08s",
+        "error_summary": "FAILED test_solution.py::test_multipart_with_subject - assert 'MIME-Version..... | FAILED test_solution.py::test_no_subject_multipart - assert 'MIME-Version...-... | 4 failed in 0.07s",
         "extra": {}
       }
     },
@@ -2045,16 +2045,16 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 4,
-        "num_assertions": 8,
-        "passed": true,
+        "num_assertions": 18,
+        "passed": false,
         "timed_out": false,
-        "return_code": 0,
-        "line_coverage": 100.0,
-        "branch_coverage": 100.0,
-        "mutants_total": 5,
-        "mutants_killed": 4,
-        "mutation_score": 80.0,
-        "error_summary": "",
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_get_primes_edge_cases - assert [2] == [2, 3] | 1 failed, 3 passed in 0.05s",
         "extra": {}
       }
     },
@@ -2074,7 +2074,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_example_case - assert 13 == 6 | FAILED test_solution.py::test_mixed_islands - assert 8 == 16 | 2 failed, 4 passed in 0.04s",
+        "error_summary": "FAILED test_solution.py::test_example_case - assert 13 == 6 | FAILED test_solution.py::test_mixed_islands - assert 8 == 16 | 2 failed, 4 passed in 0.05s",
         "extra": {}
       }
     },
@@ -2085,7 +2085,7 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 6,
-        "num_assertions": 6,
+        "num_assertions": 7,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -2094,7 +2094,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_none_qualify - assert 2 == 0 | FAILED test_solution.py::test_mixed_heights - assert 3 == 4 | 3 failed, 3 passed in 0.05s",
+        "error_summary": "FAILED test_solution.py::test_mixed_heights - assert 3 == 4 | FAILED test_solution.py::test_large_numbers - assert 1 == 2 | 4 failed, 2 passed in 0.06s",
         "extra": {}
       }
     },
@@ -2134,7 +2134,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_no_unival_subtrees - assert 2 == 1 | 1 failed, 4 passed in 0.03s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_no_unival_subtrees - assert 2 == 1 | 1 failed, 4 passed in 0.04s",
         "extra": {}
       }
     },
@@ -2144,8 +2144,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 6,
-        "num_assertions": 6,
+        "num_test_functions": 8,
+        "num_assertions": 8,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -2154,7 +2154,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_with_both_tax_and_discount - AssertionError: as... | FAILED test_solution.py::test_multiple_orders - AssertionError: assert 177.65... | 5 failed, 1 passed in 0.04s",
+        "error_summary": "FAILED test_solution.py::test_large_order - AssertionError: assert 1045.0 == ... | FAILED test_solution.py::test_exact_threshold - AssertionError: assert 55.0 =... | 4 failed, 4 passed in 0.07s",
         "extra": {}
       }
     },
@@ -2165,7 +2165,7 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 3,
-        "num_assertions": 19,
+        "num_assertions": 18,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -2174,7 +2174,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_is_valid_float - AssertionError: assert True ==... | FAILED test_solution.py::test_float_info - assert 2.2250738585072014e-308 <= 0 | 2 failed, 1 passed in 0.05s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_float_info - assert 2.2250738585072014e-308 <= 0 | 1 failed, 2 passed in 0.05s",
         "extra": {}
       }
     },
@@ -2202,19 +2202,19 @@
       "id": "kodcode_218b52029e7a",
       "subset": "Docs",
       "metrics": {
-        "syntax_valid": true,
-        "imports_solution": true,
-        "num_test_functions": 4,
-        "num_assertions": 15,
-        "passed": true,
+        "syntax_valid": false,
+        "imports_solution": false,
+        "num_test_functions": 0,
+        "num_assertions": 0,
+        "passed": false,
         "timed_out": false,
-        "return_code": 0,
-        "line_coverage": 73.68,
-        "branch_coverage": 50.0,
-        "mutants_total": 1,
-        "mutants_killed": 1,
-        "mutation_score": 100.0,
-        "error_summary": "",
+        "return_code": -1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "SyntaxError: unterminated string literal (detected at line 90) (<unknown>, line 90)",
         "extra": {}
       }
     },
@@ -2225,16 +2225,16 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 5,
-        "num_assertions": 10,
-        "passed": true,
+        "num_assertions": 8,
+        "passed": false,
         "timed_out": false,
-        "return_code": 0,
-        "line_coverage": 100.0,
-        "branch_coverage": 100.0,
-        "mutants_total": 4,
-        "mutants_killed": 2,
-        "mutation_score": 50.0,
-        "error_summary": "",
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_get_schedule - AssertionError: assert None == '... | 1 failed, 4 passed in 0.04s",
         "extra": {}
       }
     },
@@ -2285,7 +2285,7 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 6,
-        "num_assertions": 10,
+        "num_assertions": 11,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -2294,7 +2294,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_no_partition - assert True == False | FAILED test_solution.py::test_mixed_numbers - assert False == True | 2 failed, 4 passed in 0.04s",
+        "error_summary": "FAILED test_solution.py::test_large_numbers - RecursionError: maximum recursi... | FAILED test_solution.py::test_mixed_numbers - assert False == True | 4 failed, 2 passed in 0.20s",
         "extra": {}
       }
     },
@@ -2314,7 +2314,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_max_sliding_window_negative_numbers - assert [-... | FAILED test_solution.py::test_max_sliding_window_mixed_numbers - assert [3, 1... | 3 failed, 3 passed in 0.04s",
+        "error_summary": "FAILED test_solution.py::test_max_sliding_window_all_elements_same - assert [... | FAILED test_solution.py::test_max_sliding_window_mixed_elements - assert [1, ... | 2 failed, 4 passed in 0.05s",
         "extra": {}
       }
     },
@@ -2322,19 +2322,19 @@
       "id": "kodcode_f6079022ffd1",
       "subset": "Prefill",
       "metrics": {
-        "syntax_valid": true,
-        "imports_solution": true,
-        "num_test_functions": 3,
-        "num_assertions": 11,
+        "syntax_valid": false,
+        "imports_solution": false,
+        "num_test_functions": 0,
+        "num_assertions": 0,
         "passed": false,
         "timed_out": false,
-        "return_code": 1,
+        "return_code": -1,
         "line_coverage": 0.0,
         "branch_coverage": 0.0,
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_valid_bst_preorder - assert False == True | FAILED test_solution.py::test_invalid_bst_preorder - assert True == False | 2 failed, 1 passed in 0.03s",
+        "error_summary": "SyntaxError: '[' was never closed (<unknown>, line 30)",
         "extra": {}
       }
     },
@@ -2345,7 +2345,7 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 4,
-        "num_assertions": 22,
+        "num_assertions": 16,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -2354,7 +2354,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_collision_resolution - TypeError: not all argum... | FAILED test_solution.py::test_resize - TypeError: not all arguments converted... | 4 failed in 0.07s",
+        "error_summary": "FAILED test_solution.py::test_collision_resolution - TypeError: not all argum... | FAILED test_solution.py::test_resize - TypeError: not all arguments converted... | 4 failed in 0.06s",
         "extra": {}
       }
     },
@@ -2364,8 +2364,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 6,
-        "num_assertions": 6,
+        "num_test_functions": 5,
+        "num_assertions": 5,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -2374,7 +2374,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_disconnected_graph - AssertionError: assert ['A... | 1 failed, 5 passed in 0.04s",
+        "error_summary": "FAILED test_solution.py::test_multiple_orders - AssertionError: assert (['Ali... | FAILED test_solution.py::test_disconnected_graph - AssertionError: assert (['... | 2 failed, 3 passed in 0.05s",
         "extra": {}
       }
     },
@@ -2385,7 +2385,7 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 4,
-        "num_assertions": 20,
+        "num_assertions": 25,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -2394,7 +2394,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_clear_bit - assert 10 == 8 | FAILED test_solution.py::test_update_bit - assert 10 == 11 | 3 failed, 1 passed in 0.06s",
+        "error_summary": "FAILED test_solution.py::test_clear_bit - assert 10 == 8 | FAILED test_solution.py::test_update_bit - assert 10 == 11 | 3 failed, 1 passed in 0.07s",
         "extra": {}
       }
     },
@@ -2424,8 +2424,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 3,
-        "num_assertions": 13,
+        "num_test_functions": 5,
+        "num_assertions": 15,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -2434,7 +2434,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_is_rotation_true - AssertionError: assert False... | 1 failed, 2 passed in 0.04s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_is_rotation_true - AssertionError: assert False... | 1 failed, 4 passed in 0.05s",
         "extra": {}
       }
     },
@@ -2444,8 +2444,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 6,
-        "num_assertions": 6,
+        "num_test_functions": 7,
+        "num_assertions": 7,
         "passed": true,
         "timed_out": false,
         "return_code": 0,
@@ -2466,15 +2466,15 @@
         "imports_solution": true,
         "num_test_functions": 7,
         "num_assertions": 7,
-        "passed": false,
+        "passed": true,
         "timed_out": false,
-        "return_code": 1,
-        "line_coverage": 0.0,
-        "branch_coverage": 0.0,
-        "mutants_total": 0,
-        "mutants_killed": 0,
-        "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_mixed_order - assert 8 == 7 | 1 failed, 6 passed in 0.04s",
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 100.0,
+        "error_summary": "",
         "extra": {}
       }
     },
@@ -2504,8 +2504,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 3,
-        "num_assertions": 9,
+        "num_test_functions": 2,
+        "num_assertions": 6,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -2514,7 +2514,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_invalid_identifier - AssertionError: Expected V... | FAILED test_solution.py::test_username_password_in_identifier - AssertionErro... | 3 failed in 0.04s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_parse_docker_image_identifier - AssertionError:... | 1 failed, 1 passed in 0.03s",
         "extra": {}
       }
     },
@@ -2554,7 +2554,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_find_closest_leaf_complex_tree - assert 5 == 8 | 1 failed, 3 passed in 0.05s",
+        "error_summary": "FAILED test_solution.py::test_find_closest_leaf - assert 9 == 7 | FAILED test_solution.py::test_complex_tree - assert 5 == 8 | 2 failed, 2 passed in 0.04s",
         "extra": {}
       }
     },
@@ -2574,7 +2574,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_onion_routing - NameError: name 'hashlib' is no... | FAILED test_solution.py::test_handle_routing - NameError: name 'hashlib' is n... | 4 failed, 1 passed in 0.05s",
+        "error_summary": "FAILED test_solution.py::test_onion_routing - NameError: name 'hashlib' is no... | FAILED test_solution.py::test_handle_routing - NameError: name 'hashlib' is n... | 4 failed, 1 passed in 0.06s",
         "extra": {}
       }
     },
@@ -2614,7 +2614,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_case_2 - AssertionError: assert False == True | FAILED test_solution.py::test_case_3 - AssertionError: assert False == True | 2 failed, 6 passed in 0.04s",
+        "error_summary": "FAILED test_solution.py::test_case_2 - AssertionError: assert False == True | FAILED test_solution.py::test_case_3 - AssertionError: assert False == True | 2 failed, 6 passed in 0.06s",
         "extra": {}
       }
     },
@@ -2644,8 +2644,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 6,
-        "num_assertions": 6,
+        "num_test_functions": 5,
+        "num_assertions": 8,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -2654,7 +2654,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_multiple_units_different_lengths - assert (6, 9... | FAILED test_solution.py::test_process_test_cases - AssertionError: assert ['6... | 2 failed, 4 passed in 0.03s",
+        "error_summary": "FAILED test_solution.py::test_mixed_units - assert (3, 10) == (3, 8) | FAILED test_solution.py::test_large_numbers - assert (1, 1999999875) == (1, 2) | 2 failed, 3 passed in 0.05s",
         "extra": {}
       }
     },
@@ -2674,7 +2674,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_single_room - IndexError: list index out of range | FAILED test_solution.py::test_complex_graph - IndexError: list index out of r... | 3 failed, 3 passed in 0.04s",
+        "error_summary": "FAILED test_solution.py::test_single_room - IndexError: list index out of range | FAILED test_solution.py::test_complex_graph - IndexError: list index out of r... | 3 failed, 3 passed in 0.05s",
         "extra": {}
       }
     },
@@ -2685,7 +2685,7 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 5,
-        "num_assertions": 16,
+        "num_assertions": 12,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -2694,7 +2694,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_bottom_left_invert - assert [[9, 6, 3], [...2],... | FAILED test_solution.py::test_matrix_determinant - assert 0 == -120 | 4 failed, 1 passed in 0.08s",
+        "error_summary": "FAILED test_solution.py::test_bottom_left_invert - assert [[4, 2], [3, 1]] ==... | FAILED test_solution.py::test_matrix_determinant - assert 0 == -120 | 3 failed, 2 passed in 0.06s",
         "extra": {}
       }
     },
@@ -2704,8 +2704,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 8,
-        "num_assertions": 8,
+        "num_test_functions": 10,
+        "num_assertions": 10,
         "passed": true,
         "timed_out": false,
         "return_code": 0,
@@ -2725,7 +2725,7 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 6,
-        "num_assertions": 11,
+        "num_assertions": 12,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -2734,7 +2734,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_two_swaps_needed - AssertionError: assert True ... | FAILED test_solution.py::test_multiple_differences - AssertionError: assert T... | 3 failed, 3 passed in 0.05s",
+        "error_summary": "FAILED test_solution.py::test_different_lengths - IndexError: string index ou... | FAILED test_solution.py::test_same_characters_different_positions - Assertion... | 4 failed, 2 passed in 0.05s",
         "extra": {}
       }
     },
@@ -2774,7 +2774,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_multiple_containers_same_total - assert -1 == 6 | FAILED test_solution.py::test_impossible_to_equalize - assert 2 == -1 | 3 failed, 3 passed in 0.04s",
+        "error_summary": "FAILED test_solution.py::test_multiple_containers_same_total - assert -1 == 6 | FAILED test_solution.py::test_impossible_to_equalize - assert 2 == -1 | 3 failed, 3 passed in 0.05s",
         "extra": {}
       }
     },
@@ -2814,7 +2814,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_multiple_islands - AssertionError: assert 8 == 4 | FAILED test_solution.py::test_large_grid - RecursionError: maximum recursion ... | 3 failed, 2 passed in 0.19s",
+        "error_summary": "FAILED test_solution.py::test_multiple_islands - AssertionError: assert 8 == 4 | FAILED test_solution.py::test_large_grid - RecursionError: maximum recursion ... | 3 failed, 2 passed in 0.20s",
         "extra": {}
       }
     },
@@ -2846,15 +2846,15 @@
         "imports_solution": true,
         "num_test_functions": 7,
         "num_assertions": 10,
-        "passed": false,
+        "passed": true,
         "timed_out": false,
-        "return_code": 1,
-        "line_coverage": 0.0,
-        "branch_coverage": 0.0,
-        "mutants_total": 0,
-        "mutants_killed": 0,
-        "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_can_permute_mixed_elements - assert False == True | 1 failed, 6 passed in 0.05s",
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 5,
+        "mutants_killed": 4,
+        "mutation_score": 80.0,
+        "error_summary": "",
         "extra": {}
       }
     },
@@ -2864,7 +2864,7 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 5,
+        "num_test_functions": 8,
         "num_assertions": 10,
         "passed": false,
         "timed_out": false,
@@ -2874,7 +2874,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_multiple_buildings - assert 2 == 9 | FAILED test_solution.py::test_complex_case - assert 2 == 9 | 2 failed, 3 passed in 0.04s",
+        "error_summary": "FAILED test_solution.py::test_multiple_buildings - assert 2 == 9 | FAILED test_solution.py::test_complex_case - assert 2 == 9 | 3 failed, 5 passed in 0.05s",
         "extra": {}
       }
     },
@@ -2884,8 +2884,8 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 6,
-        "num_assertions": 17,
+        "num_test_functions": 5,
+        "num_assertions": 16,
         "passed": false,
         "timed_out": false,
         "return_code": 1,
@@ -2894,7 +2894,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_with_other_characters - AssertionError: assert ... | 1 failed, 5 passed in 0.06s",
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_with_other_characters - AssertionError: assert ... | 1 failed, 4 passed in 0.05s",
         "extra": {}
       }
     },
@@ -2914,7 +2914,7 @@
         "mutants_total": 0,
         "mutants_killed": 0,
         "mutation_score": 0.0,
-        "error_summary": "FAILED test_solution.py::test_generate_password_without_special_chars - NameE... | FAILED test_solution.py::test_generate_password_valid_length - NameError: nam... | 3 failed, 1 passed in 0.03s",
+        "error_summary": "FAILED test_solution.py::test_generate_password_without_special_chars - NameE... | FAILED test_solution.py::test_generate_password_valid_length - NameError: nam... | 3 failed, 1 passed in 0.06s",
         "extra": {}
       }
     },
@@ -2924,17 +2924,17 @@
       "metrics": {
         "syntax_valid": true,
         "imports_solution": true,
-        "num_test_functions": 5,
-        "num_assertions": 5,
-        "passed": true,
+        "num_test_functions": 6,
+        "num_assertions": 6,
+        "passed": false,
         "timed_out": false,
-        "return_code": 0,
-        "line_coverage": 100.0,
-        "branch_coverage": 100.0,
-        "mutants_total": 2,
-        "mutants_killed": 2,
-        "mutation_score": 100.0,
-        "error_summary": "",
+        "return_code": 1,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0,
+        "mutants_total": 0,
+        "mutants_killed": 0,
+        "mutation_score": 0.0,
+        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_mixed_weights - assert 2 == 3 | 1 failed, 5 passed in 0.04s",
         "extra": {}
       }
     },
@@ -2985,16 +2985,16 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 3,
-        "num_assertions": 9,
-        "passed": false,
+        "num_assertions": 10,
+        "passed": true,
         "timed_out": false,
-        "return_code": 1,
-        "line_coverage": 0.0,
-        "branch_coverage": 0.0,
-        "mutants_total": 0,
-        "mutants_killed": 0,
-        "mutation_score": 0.0,
-        "error_summary": "=========================== short test summary info ============================ | FAILED test_solution.py::test_sum_of_squares_edge_cases - assert 333833500 ==... | 1 failed, 2 passed in 0.03s",
+        "return_code": 0,
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutants_total": 1,
+        "mutants_killed": 1,
+        "mutation_score": 100.0,
+        "error_summary": "",
         "extra": {}
       }
     },
@@ -3005,7 +3005,7 @@
         "syntax_valid": true,
         "imports_solution": true,
         "num_test_functions": 7,
-        "num_assertions": 9,
+        "num_assertions": 8,
         "passed": true,
         "timed_out": false,
         "return_code": 0,

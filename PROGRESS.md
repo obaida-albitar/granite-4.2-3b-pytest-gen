@@ -117,7 +117,7 @@ On 2026-12-10 all three base `ibm-granite/granite-4.2-3b` baselines (150 test ex
 
 On 2026-12-11 full 2-epoch QLoRA fine-tuning and zero-shot test prediction generation completed on Colab `L4` and were evaluated locally across all 150 test examples:
 - **Training (`outputs/granite-4.2-3b-pytest-lora/training_metrics.json`):** `NVIDIA L4` (`torch.bfloat16`), `2,000` train / `150` val examples, `2.0` epochs / `250` steps, `elapsed_sec=3998.8s`, `train_loss=0.1840`, best `eval_loss=0.2122` at step 100 (`0.2143` at step 250). Note: `colab drivemount` exited 0 with `ValueError: mount failed`, so training checkpoints, 150 test predictions, adapter weights, and loss curve ran locally on the VM and downloaded cleanly.
-- **Local Evaluation (`finetuned_lora`):** `96.0%` syntax valid (`144/150`), `96.0%` `imports_solution`, **`34.0%` pass rate** (`51/150`; +7.3 pp over `base_fewshot`, +18.0 pp over `base_zeroshot`), `33.7%` line cov (`33.67%` all; `99.03%` on passing suites), `33.1%` branch cov (`33.14%`), **`26.3%` e2e mutation kill** (`26.29%` macro across `129` mutable problems; `82.72%` on passing suites), `21.62s` avg latency, `395.9` avg generated tokens.
+- **Local Evaluation (`finetuned_lora` — post-fix zero-shot inference with exact prompt parity):** `94.7%` syntax valid (`142/150`), `94.7%` `imports_solution`, **`32.7%` pass rate** (`49/150`; +5.4 pp over `base_fewshot`, +16.7 pp over `base_zeroshot`), `32.4%` line cov (`32.37%` all; `99.09%` on passing suites), `31.9%` branch cov (`31.93%`), **`25.6%` e2e mutation kill** (`25.59%` macro across `129` mutable problems; `84.66%` on passing suites), `22.21s` avg latency, `395.8` avg generated tokens.
 - **Re-evaluation & AST Gate Note (`reference_gold` & `kodcode_f22f746ed098`):** Under the strengthened AST safety gate, fixed thinking-mode `<think>` stripping, and updated mutation scoring (excluding `21` unmutable problems where `solution_mutants == 0`, removing `ast.Mult -> ast.FloorDiv` swaps, and counting mutant timeouts/import errors as kills), `reference_gold` scores `100.0%` syntax valid, **`99.3%` pass rate** (`149/150`), `99.0%` line cov (`99.05%`), `97.7%` branch cov (`97.72%`), and **`87.8%` e2e mutation kill** (`87.78%` macro; `88.46%` on passing suites). Example `kodcode_f22f746ed098` (`dynamic_import`, which uses `importlib` + `write_text` in `reference_test` and `import os` + `open` in `finetuned_lora`, `base_zeroshot`, and `base_fewshot`) is legitimately rejected by the AST safety gate.
 
 ### Phase 5: Hugging Face Hub Publish, Optional GGUF (`Q4_K_M`), & Portfolio Polish
@@ -153,6 +153,7 @@ On 2026-12-11 full 2-epoch QLoRA fine-tuning and zero-shot test prediction gener
 | Phase 3 (`baseline-thinking`: `base_thinking`) | 2026-12-10 | Colab `L4` | `195.55` | `191.87` | `3.68` | `0` | Generated 150 `<think>` predictions; total Phase 3 spend `7.32` units, `0` active sessions confirmed via `.venv/bin/colab sessions`. |
 | Phase 4 (`train` — OAuth-blocked attempts) | 2026-12-11 | Colab `L4` | `191.87` | `188.46` | `3.41` | `0` | Two OAuth-blocked attempts stopped cleanly (`colab drivemount` requires human TTY/10-min window). |
 | Phase 4 (`train` — completed) | 2026-12-11 | Colab `L4` | `188.46` | `183.63` | `4.83` | `0` | Full 2-epoch QLoRA training (`3998.8s`) + 150 zero-shot test predictions + adapter/metrics download; `0` active sessions confirmed. |
+| Post-Audit (`infer-zeroshot`: `base_zeroshot` + `finetuned_lora`) | 2026-12-13 | Colab `L4` | `183.63` | `178.96` | `4.67` | `0` | Unattended zero-shot re-inference (`enable_drive_mount: false`, 0 browser prompts) using existing `final_adapter` with exact train/eval prompt parity + `truncation_side="left"`; `0` active sessions confirmed. |
 | Phase 5 (Publish / Optional GGUF) | — | Local / Optional | — | — | — | — | Pending |
 
 ---
@@ -168,10 +169,10 @@ On 2026-12-11 full 2-epoch QLoRA fine-tuning and zero-shot test prediction gener
 | Model / Run | Syntax Valid | Pass Rate | Line Cov (All) | Branch Cov (All) | Mutation Kill (All) | Avg Latency | Avg Tokens |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `reference_gold` | 100.0% | 99.3% | 99.0% | 97.7% | 87.8% | — | — |
-| `base_zeroshot` | 76.7% | 16.0% | 16.0% | 15.7% | 14.4% | 17.59s | 802.1 |
-| `base_fewshot` | 94.7% | 26.7% | 26.6% | 26.5% | 23.5% | 14.87s | 564.0 |
+| `base_zeroshot` | 76.7% | 16.0% | 16.0% | 15.9% | 14.7% | 17.68s | 794.7 |
+| `base_fewshot` | 94.7% | 27.3% | 27.2% | 27.1% | 23.5% | 14.87s | 564.0 |
 | `base_thinking` | 48.7% | 17.3% | 17.0% | 17.0% | 11.9% | 36.56s | 1756.7 |
-| `finetuned_lora` | 96.0% | 34.0% | 33.7% | 33.1% | 26.3% | 21.62s | 395.9 |
+| `finetuned_lora` | 94.7% | 32.7% | 32.4% | 31.9% | 25.6% | 22.21s | 395.8 |
 
 ---
 

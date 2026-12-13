@@ -8,6 +8,8 @@
 #   ./scripts/run_on_colab.sh baseline-thinking  # Run base predictions with <think> mode
 #   ./scripts/run_on_colab.sh train              # Full QLoRA fine-tuning + fine-tuned predictions
 #   ./scripts/run_on_colab.sh resume-train       # Resume training from Drive/local checkpoint + predictions
+#   ./scripts/run_on_colab.sh infer-finetuned    # Upload existing final_adapter & generate finetuned_lora.jsonl
+#   ./scripts/run_on_colab.sh infer-zeroshot     # Generate base_zeroshot.jsonl + finetuned_lora.jsonl in one VM
 #   GPU=T4 ./scripts/run_on_colab.sh train
 
 set -euo pipefail
@@ -131,10 +133,10 @@ SMOKE_EVAL_LIMIT="${SMOKE_EVAL_LIMIT:-$CFG_SMOKE_EVAL_LIMIT}"
 OUTPUT_DIR="${OUTPUT_DIR:-$CFG_OUTPUT_DIR}"
 
 case "$MODE" in
-  smoke|baseline|baseline-thinking|train|resume-train)
+  smoke|baseline|baseline-thinking|train|resume-train|infer-finetuned|infer-zeroshot)
     ;;
   *)
-    echo "Unknown mode '$MODE'. Use one of: smoke | baseline | baseline-thinking | train | resume-train"
+    echo "Unknown mode '$MODE'. Use one of: smoke | baseline | baseline-thinking | train | resume-train | infer-finetuned | infer-zeroshot"
     exit 1
     ;;
 esac
@@ -151,9 +153,17 @@ if [[ ! -f "data/processed/train.jsonl" || ! -f "data/processed/test.jsonl" ]]; 
   exit 1
 fi
 
+if [[ "$MODE" == "infer-finetuned" || "$MODE" == "infer-zeroshot" ]]; then
+  if [[ ! -d "${OUTPUT_DIR}/final_adapter" ]]; then
+    echo "Error: Existing adapter directory not found at ${OUTPUT_DIR}/final_adapter."
+    exit 1
+  fi
+fi
+
 LOCAL_ENV_FILE=""
 BUNDLE_TAR=""
 ADAPTER_TAR=""
+ADAPTER_CHUNKS_DIR=""
 SESSION_STARTED=false
 CLEANUP_DONE=false
 
@@ -163,6 +173,9 @@ cleanup() {
   fi
   CLEANUP_DONE=true
   rm -f "${LOCAL_ENV_FILE:-}" "${BUNDLE_TAR:-}" "${ADAPTER_TAR:-}"
+  if [[ -n "${ADAPTER_CHUNKS_DIR:-}" && -d "$ADAPTER_CHUNKS_DIR" ]]; then
+    rm -rf "$ADAPTER_CHUNKS_DIR"
+  fi
   if [[ "${SESSION_STARTED:-false}" == "true" ]]; then
     "$COLAB_BIN" exec -s "$SESSION" <<'PYEOF' >/dev/null 2>&1 || true
 import os
@@ -294,6 +307,14 @@ case "$MODE" in
   train|resume-train)
     [[ -f "results/finetuned_lora.jsonl" ]] && BUNDLE_ITEMS+=("results/finetuned_lora.jsonl")
     ;;
+  infer-finetuned)
+    [[ -f "results/finetuned_lora.jsonl" ]] && BUNDLE_ITEMS+=("results/finetuned_lora.jsonl")
+    ;;
+  infer-zeroshot)
+    for f in results/base_zeroshot.jsonl results/finetuned_lora.jsonl; do
+      [[ -f "$f" ]] && BUNDLE_ITEMS+=("$f")
+    done
+    ;;
   smoke)
     ;;
 esac
@@ -315,6 +336,40 @@ PYEOF
 
 echo ">>> Installing Colab dependencies via uv..."
 "$COLAB_BIN" install -s "$SESSION" -r requirements-colab.txt
+
+if [[ "$MODE" == "infer-finetuned" || "$MODE" == "infer-zeroshot" ]]; then
+  echo ">>> Uploading existing LoRA adapter from ${OUTPUT_DIR}/final_adapter (chunked)..."
+  ADAPTER_CHUNKS_DIR="$(mktemp -d /tmp/granite_adapter_chunks.XXXXXX)"
+  ADAPTER_TAR="$ADAPTER_CHUNKS_DIR/adapter.tar.gz"
+  tar --exclude='__pycache__' --exclude='*.pyc' --exclude='training_args.bin' \
+    -czf "$ADAPTER_TAR" -C "$OUTPUT_DIR" final_adapter
+  split -b 15m -d "$ADAPTER_TAR" "$ADAPTER_CHUNKS_DIR/part_"
+  for chunk in "$ADAPTER_CHUNKS_DIR"/part_*; do
+    chunk_name="$(basename "$chunk")"
+    "$COLAB_BIN" upload -s "$SESSION" "$chunk" "/content/adapter_${chunk_name}"
+  done
+  rm -rf "$ADAPTER_CHUNKS_DIR"
+  ADAPTER_CHUNKS_DIR=""
+  ADAPTER_TAR=""
+  "$COLAB_BIN" exec -s "$SESSION" --timeout 0 <<PYEOF
+$COLAB_PY_PREAMBLE
+
+import glob
+parts = sorted(glob.glob("/content/adapter_part_*"))
+if not parts:
+    raise RuntimeError("No uploaded adapter chunks found on Colab VM.")
+with open("/content/uploaded_adapter.tar.gz", "wb") as out_fh:
+    for p in parts:
+        with open(p, "rb") as in_fh:
+            out_fh.write(in_fh.read())
+        os.remove(p)
+out_dir_abs = os.path.join("/content/work", "$OUTPUT_DIR")
+os.makedirs(out_dir_abs, exist_ok=True)
+run_live(["tar", "-xzf", "/content/uploaded_adapter.tar.gz", "-C", out_dir_abs])
+os.remove("/content/uploaded_adapter.tar.gz")
+print("Uploaded LoRA adapter unpacked.", flush=True)
+PYEOF
+fi
 
 case "$MODE" in
   smoke)
@@ -433,6 +488,59 @@ PYEOF
     echo ">>> Downloaded adapter and training metrics to ${OUTPUT_DIR}/final_adapter"
 
     echo ">>> Phase 2: Generating fine-tuned test predictions on $GPU..."
+    "$COLAB_BIN" exec -s "$SESSION" --timeout 0 <<PYEOF
+$COLAB_PY_PREAMBLE
+
+run_live(
+    [
+        "python", "-u", "-m", "scripts.generate_predictions",
+        "--adapter-dir", "${OUTPUT_DIR}/final_adapter",
+        "--output", "results/finetuned_lora.jsonl",
+        "--resume",
+    ],
+    cwd="/content/work",
+)
+PYEOF
+    "$COLAB_BIN" download -s "$SESSION" /content/work/results/finetuned_lora.jsonl ./results/finetuned_lora.jsonl
+    ;;
+
+  infer-finetuned)
+    echo ">>> Generating fine-tuned test predictions using existing adapter on $GPU..."
+    "$COLAB_BIN" exec -s "$SESSION" --timeout 0 <<PYEOF
+$COLAB_PY_PREAMBLE
+
+run_live(
+    [
+        "python", "-u", "-m", "scripts.generate_predictions",
+        "--adapter-dir", "${OUTPUT_DIR}/final_adapter",
+        "--output", "results/finetuned_lora.jsonl",
+        "--resume",
+    ],
+    cwd="/content/work",
+)
+PYEOF
+    mkdir -p results
+    "$COLAB_BIN" download -s "$SESSION" /content/work/results/finetuned_lora.jsonl ./results/finetuned_lora.jsonl
+    ;;
+
+  infer-zeroshot)
+    echo ">>> Step 1/2: Generating base model zero-shot predictions on $GPU..."
+    "$COLAB_BIN" exec -s "$SESSION" --timeout 0 <<PYEOF
+$COLAB_PY_PREAMBLE
+
+run_live(
+    [
+        "python", "-u", "-m", "scripts.generate_predictions",
+        "--output", "results/base_zeroshot.jsonl",
+        "--resume",
+    ],
+    cwd="/content/work",
+)
+PYEOF
+    mkdir -p results
+    "$COLAB_BIN" download -s "$SESSION" /content/work/results/base_zeroshot.jsonl ./results/base_zeroshot.jsonl
+
+    echo ">>> Step 2/2: Generating fine-tuned LoRA zero-shot predictions on $GPU..."
     "$COLAB_BIN" exec -s "$SESSION" --timeout 0 <<PYEOF
 $COLAB_PY_PREAMBLE
 

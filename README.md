@@ -103,6 +103,9 @@ Verify your Google AI Pro Colab compute unit balance at [colab.research.google.c
 
 # 4) Run full 2-epoch QLoRA fine-tuning + generate fine-tuned test predictions
 ./scripts/run_on_colab.sh train
+
+# 5) Or re-run zero-shot inference only (using an existing final_adapter, no re-training)
+./scripts/run_on_colab.sh infer-zeroshot
 ```
 *(Default GPU is `L4`. To use a `T4` instead, prefix any command with `GPU=T4`.)*
 
@@ -142,10 +145,10 @@ This writes per-example metrics to `results/*_metrics.json` and generates a clea
 | Model / Run | Syntax Valid | Pass Rate | Line Cov (All) | Branch Cov (All) | Mutation Kill (All) | Avg Latency | Avg Tokens |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `reference_gold` | 100.0% | 99.3% | 99.0% | 97.7% | 87.8% | — | — |
-| `base_zeroshot` | 76.7% | 16.0% | 16.0% | 15.7% | 14.4% | 17.59s | 802.1 |
-| `base_fewshot` | 94.7% | 26.7% | 26.6% | 26.5% | 23.5% | 14.87s | 564.0 |
+| `base_zeroshot` | 76.7% | 16.0% | 16.0% | 15.9% | 14.7% | 17.68s | 794.7 |
+| `base_fewshot` | 94.7% | 27.3% | 27.2% | 27.1% | 23.5% | 14.87s | 564.0 |
 | `base_thinking` | 48.7% | 17.3% | 17.0% | 17.0% | 11.9% | 36.56s | 1756.7 |
-| `finetuned_lora` | 96.0% | 34.0% | 33.7% | 33.1% | 26.3% | 21.62s | 395.9 |
+| `finetuned_lora` | 94.7% | 32.7% | 32.4% | 31.9% | 25.6% | 22.21s | 395.8 |
 
 ## License
 - **Code & Fine-Tuned Adapter:** Apache 2.0 (matching `ibm-granite/granite-4.2-3b`).
