@@ -21,6 +21,8 @@ General small models often generate unit tests that look plausible on screen but
 ```text
 fine-tune/
 ├── config.yaml                          # Central config (model, dataset gates, LoRA, training, eval)
+├── .env.example                         # Template for optional local/Colab tokens (HF_TOKEN, WANDB_API_KEY)
+├── pyproject.toml                       # Package & pytest/ruff/mypy configuration
 ├── requirements.txt                     # Local environment (google-colab-cli, datasets, pytest-cov)
 ├── requirements-colab.txt               # Colab GPU training stack (transformers>=4.57.1, peft, trl, bnb)
 ├── scripts/
@@ -31,11 +33,14 @@ fine-tune/
 │   ├── train_colab.py                   # 4-bit NF4 QLoRA trainer for Colab L4 / T4
 │   ├── evaluate.py                      # End-to-end execution, coverage & mutation benchmark reporter
 │   ├── export_model.py                  # HF Hub uploader, Model Card generator, & 16-bit merger
+│   ├── validate_smoke.py                # Post-smoke artifact validator (metrics, predictions, test IDs)
 │   └── run_on_colab.sh                  # google-colab-cli automation (always auto-stops VM on exit)
 ├── notebooks/
 │   └── granite_pytest_finetune.ipynb    # Self-contained Google Colab notebook for browser / GitHub
 └── tests/
-    └── test_evaluator_smoke.py          # Local unit tests for prompt extraction, filters, & mutator
+    ├── test_evaluator_smoke.py          # Local unit tests for prompt extraction, filters, & mutator
+    ├── test_validate_smoke.py           # CLI & artifact tests for smoke validation
+    └── test_pipeline_comprehensive.py   # End-to-end unmocked tests for sandbox, eval, prep, & export
 ```
 
 ---
@@ -54,7 +59,7 @@ A Python 3.13 virtual environment (`.venv`) is already initialized in this folde
 .venv/bin/hf auth login
 # (or export HF_TOKEN="hf_...")
 ```
-Also update `model.hub_model_id` in `config.yaml` with your Hugging Face username before pushing.
+`model.hub_model_id` in `config.yaml` is pre-configured as `obaida-albitar/granite-4.2-3b-pytest-gen` (update it if pushing to a different Hugging Face namespace).
 
 ### 3. Authenticate `google-colab-cli` (Optional — for Terminal GPU Runs)
 Verify your Google AI Pro Colab compute unit balance at [colab.research.google.com](https://colab.research.google.com) (**Resource monitor → View resources**). Then trigger the one-time OAuth flow in `google-colab-cli`:
@@ -115,7 +120,7 @@ This writes per-example metrics to `results/*_metrics.json` and generates a clea
 ```bash
 # Push LoRA adapter + auto-generated Model Card with your benchmark table
 .venv/bin/python -m scripts.export_model \
-  --hub-repo <your-hf-username>/granite-4.2-3b-pytest-gen \
+  --hub-repo obaida-albitar/granite-4.2-3b-pytest-gen \
   --push
 
 # Optional: merge LoRA into 16-bit weights for GGUF conversion (LM Studio / Ollama)
@@ -132,15 +137,15 @@ This writes per-example metrics to `results/*_metrics.json` and generates a clea
 
 ---
 
-## Benchmark Results *(Populate After Training)*
+## Benchmark Results
 
 | Model / Run | Syntax Valid | Pass Rate | Line Cov (All) | Branch Cov (All) | Mutation Kill (All) | Avg Latency | Avg Tokens |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `base_zeroshot` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| `base_fewshot` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| `base_thinking` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| `finetuned_lora` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
-| `reference_gold` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | — | — |
+| `reference_gold` | 100.0% | 99.3% | 99.0% | 97.7% | 87.8% | — | — |
+| `base_zeroshot` | 76.7% | 16.0% | 16.0% | 15.7% | 14.4% | 17.59s | 802.1 |
+| `base_fewshot` | 94.7% | 26.7% | 26.6% | 26.5% | 23.5% | 14.87s | 564.0 |
+| `base_thinking` | 48.7% | 17.3% | 17.0% | 17.0% | 11.9% | 36.56s | 1756.7 |
+| `finetuned_lora` | 96.0% | 34.0% | 33.7% | 33.1% | 26.3% | 21.62s | 395.9 |
 
 ## License
 - **Code & Fine-Tuned Adapter:** Apache 2.0 (matching `ibm-granite/granite-4.2-3b`).

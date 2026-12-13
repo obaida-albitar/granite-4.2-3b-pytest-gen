@@ -12,6 +12,7 @@ import ast
 import hashlib
 import json
 import multiprocessing
+import os
 import random
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -21,8 +22,18 @@ from typing import Any
 import yaml
 from tqdm import tqdm
 
-from scripts.prompts import build_messages, extract_top_level_symbols
-from scripts.sandbox_runner import is_safe_stdlib_code, run_pytest_evaluation
+from scripts.prompts import (
+    SYSTEM_PROMPT,
+    build_messages,
+    extract_top_level_symbols,
+    load_dotenv,
+    normalize_problem_summary,
+)
+from scripts.sandbox_runner import (
+    analyze_test_code,
+    is_safe_stdlib_code,
+    run_pytest_evaluation,
+)
 
 
 def ast_fingerprint(source_code: str) -> str:
@@ -144,21 +155,126 @@ def load_verified_cache(cache_path: Path) -> tuple[list[dict[str, Any]], set[str
     return records, seen_hashes
 
 
+def compute_curation_config_hash(cfg: dict[str, Any]) -> str:
+    """Return a deterministic SHA-256 hash of curation-relevant configuration settings."""
+    ds_cfg = cfg.get("dataset", {})
+    proj_cfg = cfg.get("project", {})
+    model_cfg = cfg.get("model", {})
+    max_seq_len = int(model_cfg.get("max_seq_length", 2048))
+    max_combined_chars = int(ds_cfg.get("max_combined_chars", max_seq_len * 3))
+    payload = {
+        "source_dataset": ds_cfg.get("source_dataset"),
+        "source_split": ds_cfg.get("source_split"),
+        "seed": proj_cfg.get("seed"),
+        "min_line_coverage": float(ds_cfg.get("min_line_coverage", 85.0)),
+        "min_test_functions": int(ds_cfg.get("min_test_functions", 3)),
+        "max_solution_chars": int(ds_cfg.get("max_solution_chars", 3500)),
+        "max_test_chars": int(ds_cfg.get("max_test_chars", 4500)),
+        "max_problem_summary_chars": int(ds_cfg.get("max_problem_summary_chars", 300)),
+        "pytest_timeout_sec": int(ds_cfg.get("pytest_timeout_sec", 5)),
+        "max_seq_length": max_seq_len,
+        "max_combined_chars": max_combined_chars,
+        "system_prompt": SYSTEM_PROMPT,
+    }
+    canonical = json.dumps(payload, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def _load_cache_metadata(meta_path: Path) -> dict[str, Any] | None:
+    if not meta_path.exists():
+        return None
+    try:
+        for line in meta_path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            data = json.loads(line)
+            if isinstance(data, dict):
+                return data
+    except (OSError, json.JSONDecodeError):
+        return None
+    return None
+
+
+def _write_cache_metadata(
+    meta_path: Path,
+    config_hash: str,
+    reject_reasons: Counter[str],
+    ast_duplicates_skipped: int,
+) -> None:
+    meta_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "config_hash": config_hash,
+        "reject_reasons": dict(reject_reasons),
+        "ast_duplicates_skipped": int(ast_duplicates_skipped),
+    }
+    tmp_path = meta_path.with_name(f".{meta_path.name}.tmp")
+    tmp_path.write_text(json.dumps(payload, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(tmp_path, meta_path)
+
+
 def verify_candidate(
-    task: tuple[str, str, list[str], str, str, str, int, int, float],
+    task: tuple[Any, ...],
 ) -> tuple[str, dict[str, Any] | None]:
     """Top-level picklable worker that execution-verifies one candidate example."""
-    (
-        fp,
-        subset,
-        symbols,
-        question,
-        solution,
-        test_code,
-        timeout_sec,
-        min_test_functions,
-        min_line_coverage,
-    ) = task
+    if len(task) == 9:
+        (
+            fp,
+            subset,
+            symbols,
+            question,
+            solution,
+            test_code,
+            timeout_sec,
+            min_test_functions,
+            min_line_coverage,
+        ) = task
+        max_summary_chars = 300
+        max_combined_chars: int | None = None
+    elif len(task) == 10:
+        (
+            fp,
+            subset,
+            symbols,
+            question,
+            solution,
+            test_code,
+            timeout_sec,
+            min_test_functions,
+            min_line_coverage,
+            max_summary_chars,
+        ) = task
+        max_combined_chars = None
+    elif len(task) == 11:
+        (
+            fp,
+            subset,
+            symbols,
+            question,
+            solution,
+            test_code,
+            timeout_sec,
+            min_test_functions,
+            min_line_coverage,
+            max_summary_chars,
+            max_combined_chars,
+        ) = task
+    else:
+        raise ValueError(f"Expected 9-, 10-, or 11-tuple task, got {len(task)}")
+
+    summary = normalize_problem_summary(question, max_chars=max_summary_chars)
+    messages = build_messages(
+        solution_code=solution,
+        reference_test=test_code,
+        target_symbols=symbols,
+        problem_summary=summary,
+        few_shot=False,
+        max_problem_summary_chars=max_summary_chars,
+    )
+    if max_combined_chars is not None:
+        combined_chars = sum(len(m["content"]) for m in messages)
+        if combined_chars > max_combined_chars:
+            return ("exceeds_token_budget", None)
 
     exec_res = run_pytest_evaluation(
         solution_code=solution,
@@ -176,21 +292,13 @@ def verify_candidate(
     if exec_res.line_coverage < min_line_coverage:
         return ("low_coverage", None)
 
-    messages = build_messages(
-        solution_code=solution,
-        reference_test=test_code,
-        target_symbols=symbols,
-        problem_summary=question,
-        few_shot=False,
-    )
-
     return (
         "ok",
         {
             "id": f"kodcode_{fp[:12]}",
             "subset": subset,
             "target_symbols": symbols,
-            "problem_summary": question[:300],
+            "problem_summary": summary,
             "solution": solution,
             "reference_test": test_code,
             "reference_line_coverage": exec_res.line_coverage,
@@ -209,8 +317,8 @@ def main() -> None:
     parser.add_argument(
         "--max-candidates",
         type=int,
-        default=40000,
-        help="Maximum streamed candidates to inspect before stopping.",
+        default=None,
+        help="Maximum streamed candidates to inspect before stopping (default from config.yaml).",
     )
     parser.add_argument(
         "--train-size",
@@ -223,8 +331,8 @@ def main() -> None:
     parser.add_argument(
         "--workers",
         type=int,
-        default=6,
-        help="Number of parallel worker processes for pytest verification.",
+        default=None,
+        help="Number of parallel worker processes for pytest verification (default from config.yaml).",
     )
     parser.add_argument(
         "--resume",
@@ -233,26 +341,87 @@ def main() -> None:
         help="Resume from incremental verification cache in data/processed/.verified_cache.jsonl.",
     )
     args = parser.parse_args()
-    if args.workers < 1:
+    if args.workers is not None and args.workers < 1:
         parser.error("--workers must be >= 1")
 
+    load_dotenv()
     cfg = load_config(args.config)
     ds_cfg = cfg["dataset"]
-    seed = cfg["project"]["seed"]
+    seed = int(cfg["project"]["seed"])
+
+    max_candidates = (
+        args.max_candidates
+        if args.max_candidates is not None
+        else int(ds_cfg.get("max_candidates", 40000))
+    )
+    workers = (
+        args.workers
+        if args.workers is not None
+        else int(ds_cfg.get("workers", 6))
+    )
+    if workers < 1:
+        parser.error("--workers must be >= 1")
+    shuffle_buffer_size = int(ds_cfg.get("shuffle_buffer_size", 5000))
+    max_summary_chars = int(ds_cfg.get("max_problem_summary_chars", 300))
+    max_seq_len = int(cfg.get("model", {}).get("max_seq_length", 2048))
+    max_combined_chars = int(ds_cfg.get("max_combined_chars", max_seq_len * 3))
+    config_hash = compute_curation_config_hash(cfg)
 
     train_size = args.train_size if args.train_size is not None else ds_cfg["train_size"]
     val_size = args.val_size if args.val_size is not None else ds_cfg["val_size"]
     test_size = args.test_size if args.test_size is not None else ds_cfg["test_size"]
     total_target = train_size + val_size + test_size
 
-    cache_path = Path(ds_cfg["processed_dir"]) / ".verified_cache.jsonl"
+    processed_dir = Path(ds_cfg["processed_dir"])
+    cache_path = processed_dir / ".verified_cache.jsonl"
+    cache_meta_path = processed_dir / ".verified_cache.meta.jsonl"
+    summary_path = processed_dir / "dataset_summary.json"
+
+    reject_reasons: Counter[str] = Counter()
+    ast_duplicates_skipped = 0
+
     if args.resume:
-        verified, seen_hashes = load_verified_cache(cache_path)
+        meta = _load_cache_metadata(cache_meta_path)
+        if meta is not None and meta.get("config_hash") != config_hash:
+            print(
+                f"WARNING: Cache config hash mismatch in {cache_meta_path} "
+                f"(cached={meta.get('config_hash')}, current={config_hash}); "
+                "rebuilding cache fresh."
+            )
+            cache_path.unlink(missing_ok=True)
+            cache_meta_path.unlink(missing_ok=True)
+            verified, seen_hashes = [], set()
+        else:
+            verified, seen_hashes = load_verified_cache(cache_path)
+            if meta is not None:
+                cached_reasons = meta.get("reject_reasons")
+                if isinstance(cached_reasons, dict):
+                    for k, v in cached_reasons.items():
+                        if isinstance(k, str) and isinstance(v, (int, float)):
+                            reject_reasons[k] = int(v)
+                ast_duplicates_skipped = int(meta.get("ast_duplicates_skipped", 0))
+            elif verified and summary_path.exists():
+                try:
+                    prev_summary = json.loads(summary_path.read_text(encoding="utf-8"))
+                    prev_reasons = prev_summary.get("reject_reasons")
+                    if isinstance(prev_reasons, dict):
+                        for k, v in prev_reasons.items():
+                            if isinstance(k, str) and isinstance(v, (int, float)):
+                                reject_reasons[k] = int(v)
+                    if "ast_duplicates_skipped" in prev_summary:
+                        ast_duplicates_skipped = int(
+                            prev_summary["ast_duplicates_skipped"]
+                        )
+                    else:
+                        ast_duplicates_skipped = int(
+                            reject_reasons.get("duplicate_solution", 0)
+                        )
+                except (OSError, json.JSONDecodeError, TypeError, ValueError):
+                    pass
     else:
         verified, seen_hashes = [], set()
         cache_path.unlink(missing_ok=True)
-
-    reject_reasons: Counter[str] = Counter()
+        cache_meta_path.unlink(missing_ok=True)
 
     if len(verified) >= total_target:
         print(
@@ -267,7 +436,7 @@ def main() -> None:
         print(
             f"Streaming {ds_cfg['source_dataset']} ({ds_cfg['source_split']}) "
             f"to collect {total_target} execution-verified pytest pairs "
-            f"(workers={args.workers})..."
+            f"(workers={workers})..."
         )
         from datasets import load_dataset
 
@@ -276,7 +445,7 @@ def main() -> None:
             split=ds_cfg["source_split"],
             streaming=True,
         )
-        stream = stream.shuffle(seed=seed, buffer_size=5000)
+        stream = stream.shuffle(seed=seed, buffer_size=shuffle_buffer_size)
 
         pbar = tqdm(
             total=total_target,
@@ -284,11 +453,14 @@ def main() -> None:
             desc="Verified examples",
             unit="ex",
         )
-        batch: list[tuple[str, str, list[str], str, str, str, int, int, float]] = []
+        batch: list[
+            tuple[str, str, list[str], str, str, str, int, int, float, int, int]
+        ] = []
         batch_hashes: set[str] = set()
-        batch_size = max(args.workers * 4, 24)
+        batch_size = max(workers * 4, 24)
 
         def flush_batch(pool: ProcessPoolExecutor) -> None:
+            nonlocal ast_duplicates_skipped
             if not batch:
                 return
             for task, (status, record) in zip(batch, pool.map(verify_candidate, batch)):
@@ -300,6 +472,7 @@ def main() -> None:
                 task_fp = task[0]
                 if task_fp in seen_hashes:
                     reject_reasons["duplicate_solution"] += 1
+                    ast_duplicates_skipped += 1
                     continue
                 seen_hashes.add(task_fp)
                 append_jsonl(cache_path, record)
@@ -307,11 +480,14 @@ def main() -> None:
                 pbar.update(1)
             batch.clear()
             batch_hashes.clear()
+            _write_cache_metadata(
+                cache_meta_path, config_hash, reject_reasons, ast_duplicates_skipped
+            )
 
         mp_ctx = multiprocessing.get_context("spawn")
-        with ProcessPoolExecutor(max_workers=args.workers, mp_context=mp_ctx) as pool:
+        with ProcessPoolExecutor(max_workers=workers, mp_context=mp_ctx) as pool:
             for idx, row in enumerate(stream):
-                if len(verified) >= total_target or idx >= args.max_candidates:
+                if len(verified) >= total_target or idx >= max_candidates:
                     break
 
                 solution = (row.get("solution") or "").strip()
@@ -324,7 +500,10 @@ def main() -> None:
                     reject_reasons["empty_fields"] += 1
                     continue
 
-                if style == "online_judge" or "from solution import" not in test_code:
+                if (
+                    style == "online_judge"
+                    or not analyze_test_code(test_code).imports_solution
+                ):
                     reject_reasons["not_pytest_module_import"] += 1
                     continue
 
@@ -351,6 +530,7 @@ def main() -> None:
                 fp = ast_fingerprint(solution)
                 if fp in seen_hashes or fp in batch_hashes:
                     reject_reasons["duplicate_solution"] += 1
+                    ast_duplicates_skipped += 1
                     continue
 
                 batch_hashes.add(fp)
@@ -365,6 +545,8 @@ def main() -> None:
                         ds_cfg["pytest_timeout_sec"],
                         ds_cfg["min_test_functions"],
                         ds_cfg["min_line_coverage"],
+                        max_summary_chars,
+                        max_combined_chars,
                     )
                 )
 
@@ -377,6 +559,10 @@ def main() -> None:
                 flush_batch(pool)
 
         pbar.close()
+
+    _write_cache_metadata(
+        cache_meta_path, config_hash, reject_reasons, ast_duplicates_skipped
+    )
 
     verified_for_split = verified[:total_target]
     train_split, val_split, test_split = stratified_split(
@@ -393,6 +579,11 @@ def main() -> None:
 
     summary = {
         "source_dataset": ds_cfg["source_dataset"],
+        "source_split": ds_cfg["source_split"],
+        "seed": seed,
+        "min_line_coverage": float(ds_cfg["min_line_coverage"]),
+        "min_test_functions": int(ds_cfg["min_test_functions"]),
+        "max_seq_length": max_seq_len,
         "train_count": len(train_split),
         "val_count": len(val_split),
         "test_count": len(test_split),
@@ -406,11 +597,14 @@ def main() -> None:
         )
         if test_split
         else 0.0,
+        "ast_duplicates_skipped": ast_duplicates_skipped,
+        "subset_distribution_train": dict(Counter(r["subset"] for r in train_split)),
+        "subset_distribution_val": dict(Counter(r["subset"] for r in val_split)),
         "subset_distribution_test": dict(Counter(r["subset"] for r in test_split)),
         "reject_reasons": dict(reject_reasons),
+        "config_hash": config_hash,
     }
 
-    summary_path = Path(ds_cfg["processed_dir"]) / "dataset_summary.json"
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print("\nDataset preparation complete!")
     print(json.dumps(summary, indent=2))

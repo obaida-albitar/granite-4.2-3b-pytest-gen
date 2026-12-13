@@ -37,6 +37,40 @@ class ValidateSmokeTest(unittest.TestCase):
             with self.subTest(raw=raw), self.assertRaisesRegex(ValueError, "example_2"):
                 validate_smoke(self.metrics, self.predictions, self.test_records)
 
+    def test_zero_assertions_rejected(self) -> None:
+        self.predictions[1]["prediction"] = (
+            "```python\nfrom solution import f\n\ndef test_no_assert():\n    x = 1 + 1\n    pass\n```"
+        )
+        with self.assertRaisesRegex(ValueError, "no assertions"):
+            validate_smoke(self.metrics, self.predictions, self.test_records)
+        validate_smoke(
+            self.metrics,
+            self.predictions,
+            self.test_records,
+            require_assertions=False,
+        )
+
+    def test_max_step_with_trailing_non_step_log_entry(self) -> None:
+        metrics_ok = {
+            "gpu_name": "NVIDIA L4",
+            "log_history": [
+                {"loss": 0.25, "step": 10},
+                {"train_runtime": 120.0},
+            ],
+        }
+        validate_smoke(metrics_ok, self.predictions, self.test_records)
+
+        for bad_history in (
+            [{"loss": 0.25, "step": 9}, {"train_runtime": 120.0}],
+            [{"loss": 0.25, "step": 10}, {"step": 11}, {"train_runtime": 120.0}],
+        ):
+            with self.subTest(bad_history=bad_history), self.assertRaises(ValueError):
+                validate_smoke(
+                    {"gpu_name": "NVIDIA L4", "log_history": bad_history},
+                    self.predictions,
+                    self.test_records,
+                )
+
     def test_cpu_or_wrong_final_step(self) -> None:
         for updates in (
             {"gpu_name": "CPU"},
@@ -90,7 +124,7 @@ class ValidateSmokeTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "five distinct IDs"):
             validate_smoke(self.metrics, self.predictions, dup_records)
 
-    def test_cli_main_with_temp_files_and_repo_artifacts(self) -> None:
+    def test_cli_main_with_temp_files(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             test_path = root / "test.jsonl"
@@ -125,18 +159,21 @@ class ValidateSmokeTest(unittest.TestCase):
                 validate_smoke_main()
             self.assertIn("Verified 10 training steps on NVIDIA L4", buf.getvalue())
 
-        repo_metrics = Path("results/smoke_training_metrics.json")
-        repo_preds = Path("results/smoke_preds.jsonl")
-        repo_test = Path("data/processed/test.jsonl")
-        if repo_metrics.exists() and repo_preds.exists() and repo_test.exists():
-            buf = io.StringIO()
-            argv = [
-                "scripts.validate_smoke",
-                "--training-metrics",
-                str(repo_metrics),
-                "--predictions",
-                str(repo_preds),
-            ]
-            with mock.patch.object(sys, "argv", argv), redirect_stdout(buf):
-                validate_smoke_main()
-            self.assertIn("Verified 10 training steps on NVIDIA L4", buf.getvalue())
+    @unittest.skipUnless(
+        Path("results/smoke_training_metrics.json").exists()
+        and Path("results/smoke_preds.jsonl").exists()
+        and Path("data/processed/test.jsonl").exists(),
+        "Live smoke artifacts not present",
+    )
+    def test_cli_main_with_repo_artifacts(self) -> None:
+        buf = io.StringIO()
+        argv = [
+            "scripts.validate_smoke",
+            "--training-metrics",
+            "results/smoke_training_metrics.json",
+            "--predictions",
+            "results/smoke_preds.jsonl",
+        ]
+        with mock.patch.object(sys, "argv", argv), redirect_stdout(buf):
+            validate_smoke_main()
+        self.assertIn("Verified 10 training steps on NVIDIA L4", buf.getvalue())

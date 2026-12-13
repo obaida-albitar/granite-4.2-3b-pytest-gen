@@ -4,36 +4,187 @@ from __future__ import annotations
 
 import ast
 import copy
+import functools
 import json
 import os
+import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
+try:
+    import resource
+except ImportError:  # pragma: no cover - non-POSIX platforms
+    resource = None  # type: ignore[assignment]
+
 # Disallowed imports / calls when curating self-contained unit-test problems
 BLOCKED_MODULES = {
-    "subprocess",
-    "socket",
-    "urllib",
-    "http",
-    "ftplib",
-    "smtplib",
-    "ctypes",
-    "multiprocessing",
-    "threading",
+    "_pickle",
+    "asyncio",
+    "bdb",
+    "builtins",
+    "cProfile",
+    "code",
+    "codeop",
     "concurrent",
-    "shutil",
-    "tempfile",
-    "webbrowser",
-    "signal",
-    "pty",
+    "ctypes",
+    "dbm",
+    "ensurepip",
+    "faulthandler",
     "fcntl",
+    "ftplib",
+    "gc",
+    "getpass",
+    "glob",
+    "grp",
+    "http",
+    "imaplib",
+    "importlib",
+    "inspect",
+    "linecache",
+    "marshal",
+    "mmap",
+    "modulefinder",
+    "multiprocessing",
+    "nt",
+    "os",
+    "pathlib",
+    "pdb",
+    "pickle",
+    "pip",
+    "pkgutil",
+    "platform",
+    "poplib",
+    "posix",
+    "profile",
+    "pstats",
+    "pty",
+    "pwd",
     "resource",
+    "runpy",
+    "shelve",
+    "shlex",
+    "shutil",
+    "signal",
+    "smtplib",
+    "socket",
+    "socketserver",
+    "sqlite3",
+    "ssl",
+    "subprocess",
+    "sysconfig",
+    "tarfile",
+    "telnetlib",
+    "tempfile",
+    "termios",
+    "threading",
+    "timeit",
+    "tracemalloc",
+    "tty",
+    "types",
+    "urllib",
+    "venv",
+    "webbrowser",
+    "xmlrpc",
+    "zipfile",
 }
 
-BLOCKED_CALL_NAMES = {"eval", "exec", "compile", "open", "input", "__import__"}
+BLOCKED_CALL_NAMES = {
+    "__import__",
+    "_current_frames",
+    "_getframe",
+    "attrgetter",
+    "breakpoint",
+    "compile",
+    "delattr",
+    "eval",
+    "exec",
+    "getattr",
+    "getline",
+    "getlines",
+    "globals",
+    "importorskip",
+    "input",
+    "locals",
+    "methodcaller",
+    "open",
+    "open_code",
+    "setattr",
+    "vars",
+}
+
+BLOCKED_ATTR_NAMES = {
+    "FileIO",
+    "__base__",
+    "__bases__",
+    "__builtins__",
+    "__class__",
+    "__closure__",
+    "__code__",
+    "__dict__",
+    "__func__",
+    "__globals__",
+    "__import__",
+    "__mro__",
+    "__self__",
+    "__subclasses__",
+    "__traceback__",
+    "__wrapped__",
+    "_current_frames",
+    "_getframe",
+    "ag_code",
+    "ag_frame",
+    "attrgetter",
+    "cr_code",
+    "cr_frame",
+    "execle",
+    "execl",
+    "execlp",
+    "execv",
+    "execve",
+    "execvp",
+    "execvpe",
+    "f_back",
+    "f_builtins",
+    "f_code",
+    "f_globals",
+    "f_locals",
+    "fork",
+    "forkpty",
+    "getline",
+    "getlines",
+    "gi_code",
+    "gi_frame",
+    "import_module",
+    "importorskip",
+    "kill",
+    "killpg",
+    "methodcaller",
+    "modules",
+    "open",
+    "open_code",
+    "popen",
+    "remove",
+    "rmdir",
+    "spawnl",
+    "spawnle",
+    "spawnlp",
+    "spawnlpe",
+    "spawnv",
+    "spawnve",
+    "spawnvp",
+    "spawnvpe",
+    "system",
+    "tb_frame",
+    "tb_next",
+    "unlink",
+    "write_bytes",
+    "write_text",
+}
 
 
 @dataclass
@@ -74,27 +225,27 @@ def is_safe_stdlib_code(source_code: str, allow_pytest: bool = False) -> bool:
     if allow_pytest:
         allowed_modules.add("pytest")
 
+    blocked_import_names = BLOCKED_CALL_NAMES | BLOCKED_ATTR_NAMES
+
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
                 top = alias.name.split(".")[0]
-                if top in BLOCKED_MODULES or top not in allowed_modules:
+                if top.startswith("_") or top in BLOCKED_MODULES or top not in allowed_modules:
                     return False
         elif isinstance(node, ast.ImportFrom):
-            if node.module:
-                top = node.module.split(".")[0]
-                if top in BLOCKED_MODULES or top not in allowed_modules:
-                    return False
-        elif isinstance(node, ast.Call):
-            if isinstance(node.func, ast.Name) and node.func.id in BLOCKED_CALL_NAMES:
+            if node.level > 0 or not node.module:
                 return False
-            if isinstance(node.func, ast.Attribute) and node.func.attr in {
-                "system",
-                "popen",
-                "remove",
-                "unlink",
-                "rmdir",
-            }:
+            top = node.module.split(".")[0]
+            if top.startswith("_") or top in BLOCKED_MODULES or top not in allowed_modules:
+                return False
+            if any(alias.name in blocked_import_names for alias in node.names):
+                return False
+        elif isinstance(node, ast.Name):
+            if node.id in BLOCKED_CALL_NAMES:
+                return False
+        elif isinstance(node, ast.Attribute):
+            if node.attr in BLOCKED_ATTR_NAMES:
                 return False
     return True
 
@@ -127,7 +278,7 @@ def analyze_test_code(test_code: str) -> StaticTestStats:
         elif isinstance(node, ast.Call):
             # Count pytest.raises / pytest.warns / unittest assert* calls
             if isinstance(node.func, ast.Attribute) and (
-                node.func.attr in {"raises", "warns", "approx"}
+                node.func.attr in {"raises", "warns"}
                 or node.func.attr.startswith("assert")
             ):
                 num_assertions += 1
@@ -140,24 +291,172 @@ def analyze_test_code(test_code: str) -> StaticTestStats:
     )
 
 
+_MAX_AS_BYTES = 2 * 1024**3
+_MAX_FSIZE_BYTES = 16 * 1024**2
+
+
+def _make_rlimit_preexec(timeout_sec: int) -> Callable[[], None] | None:
+    if resource is None or os.name != "posix":
+        return None
+
+    cpu_limit = max(int(timeout_sec) + 2, 5)
+
+    def _apply_limits() -> None:
+        assert resource is not None
+        targets = (
+            (resource.RLIMIT_AS, _MAX_AS_BYTES),
+            (resource.RLIMIT_CPU, cpu_limit),
+            (resource.RLIMIT_FSIZE, _MAX_FSIZE_BYTES),
+        )
+        for res_id, target in targets:
+            try:
+                _soft, hard = resource.getrlimit(res_id)
+                if hard == resource.RLIM_INFINITY:
+                    new_hard = target
+                else:
+                    new_hard = min(hard, target)
+                new_soft = min(target, new_hard)
+                resource.setrlimit(res_id, (new_soft, new_hard))
+            except (OSError, ValueError):
+                pass
+
+    return _apply_limits
+
+
+def _build_bwrap_args(cwd: Path, cmd: list[str], bwrap_bin: str) -> list[str]:
+    ro_binds: list[str] = []
+    seen_paths: set[str] = set()
+    for raw_path in (
+        "/usr",
+        "/bin",
+        "/lib",
+        "/lib64",
+        "/etc/alternatives",
+        sys.base_prefix,
+        sys.prefix,
+    ):
+        if not raw_path:
+            continue
+        p = str(raw_path)
+        if p in seen_paths or not os.path.exists(p):
+            continue
+        seen_paths.add(p)
+        ro_binds.extend(["--ro-bind", p, p])
+
+    return [
+        bwrap_bin,
+        "--unshare-net",
+        "--die-with-parent",
+        *ro_binds,
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--tmpfs",
+        "/tmp",
+        "--bind",
+        str(cwd),
+        "/work",
+        "--chdir",
+        "/work",
+        "--",
+        *cmd,
+    ]
+
+
+def _minimal_env(workdir: str) -> dict[str, str]:
+    return {
+        "PATH": os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin"),
+        "PYTHONPATH": workdir,
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "HOME": workdir,
+        "TMPDIR": workdir,
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+    }
+
+
+@functools.lru_cache(maxsize=1)
+def _probe_bwrap() -> str:
+    bwrap_bin = shutil.which("bwrap")
+    if not bwrap_bin:
+        return "rlimit"
+    try:
+        with tempfile.TemporaryDirectory(prefix="bwrap_probe_") as tmp:
+            probe_cmd = _build_bwrap_args(
+                Path(tmp),
+                [sys.executable, "-c", "import pytest, coverage"],
+                bwrap_bin,
+            )
+            proc = subprocess.run(
+                probe_cmd,
+                env=_minimal_env("/work"),
+                capture_output=True,
+                text=True,
+                timeout=5,
+                check=False,
+            )
+            return "bwrap" if proc.returncode == 0 else "rlimit"
+    except (OSError, subprocess.SubprocessError):
+        return "rlimit"
+
+
+def get_isolation_backend() -> str:
+    """Return active sandbox isolation backend (`'bwrap'` or `'rlimit'`)."""
+    override = os.environ.get("SANDBOX_ISOLATION", "").strip().lower()
+    if override in {"bwrap", "rlimit"}:
+        return override
+    return _probe_bwrap()
+
+
 def _run_subprocess(
     cmd: list[str], cwd: Path, timeout_sec: int
 ) -> tuple[int, str, str, bool]:
-    env = os.environ.copy()
-    env["PYTHONPATH"] = str(cwd)
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    backend = get_isolation_backend()
+    bwrap_bin = shutil.which("bwrap") if backend == "bwrap" else None
+    if backend == "bwrap" and bwrap_bin:
+        run_cmd = _build_bwrap_args(cwd, cmd, bwrap_bin)
+        env = _minimal_env("/work")
+    else:
+        run_cmd = cmd
+        env = _minimal_env(str(cwd))
+
+    popen_kwargs: dict[str, object] = {
+        "cwd": str(cwd),
+        "env": env,
+        "stdout": subprocess.PIPE,
+        "stderr": subprocess.PIPE,
+        "text": True,
+    }
+    if os.name == "posix":
+        popen_kwargs["start_new_session"] = True
+        preexec = _make_rlimit_preexec(timeout_sec)
+        if preexec is not None:
+            popen_kwargs["preexec_fn"] = preexec
+
+    proc = subprocess.Popen(run_cmd, **popen_kwargs)  # type: ignore[arg-type]
     try:
-        proc = subprocess.run(
-            cmd,
-            cwd=str(cwd),
-            env=env,
-            capture_output=True,
-            text=True,
-            timeout=timeout_sec,
-            check=False,
-        )
-        return proc.returncode, proc.stdout, proc.stderr, False
+        stdout, stderr = proc.communicate(timeout=timeout_sec)
+        return proc.returncode, stdout or "", stderr or "", False
     except subprocess.TimeoutExpired:
+        try:
+            if os.name == "posix":
+                os.killpg(proc.pid, signal.SIGKILL)
+            else:
+                proc.kill()
+        except (ProcessLookupError, OSError):
+            try:
+                proc.kill()
+            except OSError:
+                pass
+        try:
+            proc.communicate(timeout=2)
+        except subprocess.TimeoutExpired:
+            try:
+                proc.kill()
+            except OSError:
+                pass
+            proc.communicate()
         return -1, "", f"Timed out after {timeout_sec}s", True
 
 
@@ -177,7 +476,9 @@ def _extract_coverage_metrics(cov_json_path: Path) -> tuple[float, float]:
 
     num_stmts = summary.get("num_statements", 0)
     covered_lines = summary.get("covered_lines", 0)
-    line_cov = (100.0 * covered_lines / num_stmts) if num_stmts > 0 else 100.0
+    if num_stmts <= 0:
+        return 0.0, 0.0
+    line_cov = 100.0 * covered_lines / num_stmts
 
     num_branches = summary.get("num_branches", 0)
     covered_branches = summary.get("covered_branches", 0)
@@ -212,7 +513,6 @@ _BOOLOP_SWAP: dict[type[ast.boolop], type[ast.boolop]] = {
 _BINOP_SWAP: dict[type[ast.operator], type[ast.operator]] = {
     ast.Add: ast.Sub,
     ast.Sub: ast.Add,
-    ast.Mult: ast.FloorDiv,
 }
 
 
@@ -289,6 +589,7 @@ def run_pytest_evaluation(
     timeout_sec: int = 5,
     run_mutation: bool = False,
     max_mutants: int = 5,
+    mutation_timeout_sec: int | None = None,
 ) -> ExecutionResult:
     """Execute `test_code` against `solution_code` and measure pass, coverage, & mutations."""
     stats = analyze_test_code(test_code)
@@ -305,6 +606,18 @@ def run_pytest_evaluation(
 
     if stats.num_test_functions == 0:
         result.error_summary = "No pytest test_* functions found"
+        return result
+
+    if stats.num_assertions == 0:
+        result.error_summary = "Test suite contains no assertions"
+        return result
+
+    if not is_safe_stdlib_code(test_code, allow_pytest=True):
+        result.error_summary = "Test suite rejected by AST safety gate"
+        return result
+
+    if not stats.imports_solution:
+        result.error_summary = "Test suite did not import `solution`"
         return result
 
     with tempfile.TemporaryDirectory(prefix="pytest_eval_") as tmp:
@@ -334,23 +647,25 @@ def run_pytest_evaluation(
         rc, stdout, stderr, timed_out = _run_subprocess(cmd, tmpdir, timeout_sec)
         result.return_code = rc
         result.timed_out = timed_out
-        result.passed = (rc == 0) and (not timed_out) and stats.imports_solution
+        result.passed = (
+            (rc == 0)
+            and (not timed_out)
+            and stats.imports_solution
+            and (stats.num_assertions > 0)
+        )
 
         if timed_out:
             result.error_summary = f"pytest timed out ({timeout_sec}s)"
             return result
 
         if rc != 0:
-            snippet = (stdout or stderr).strip().splitlines()
+            combined = "\n".join(p for p in (stdout.strip(), stderr.strip()) if p)
+            snippet = combined.splitlines()
             result.error_summary = " | ".join(snippet[-3:]) if snippet else f"exit={rc}"
             return result
 
-        if not stats.imports_solution:
-            result.error_summary = "Test suite did not import `solution`"
-            return result
-
-        # Export coverage JSON
-        cov_cmd = [sys.executable, "-m", "coverage", "json", "-o", str(cov_json)]
+        # Export coverage JSON using a relative path so both bwrap (/work) and rlimit write inside tmpdir
+        cov_cmd = [sys.executable, "-m", "coverage", "json", "-o", "coverage.json"]
         cov_rc, _, _, _ = _run_subprocess(cov_cmd, tmpdir, timeout_sec)
         if cov_rc == 0:
             line_cov, branch_cov = _extract_coverage_metrics(cov_json)
@@ -362,7 +677,11 @@ def run_pytest_evaluation(
             mutants = generate_mutants(solution_code, max_mutants=max_mutants)
             result.mutants_total = len(mutants)
             killed = 0
-            mutant_timeout = min(timeout_sec, 4)
+            mutant_timeout = (
+                mutation_timeout_sec
+                if mutation_timeout_sec is not None
+                else min(timeout_sec, 4)
+            )
             for mutant_code in mutants:
                 sol_path.write_text(mutant_code, encoding="utf-8")
                 m_cmd = [
@@ -376,8 +695,8 @@ def run_pytest_evaluation(
                     "test_solution.py",
                 ]
                 m_rc, _, _, m_timeout = _run_subprocess(m_cmd, tmpdir, mutant_timeout)
-                # Exit code 1 means a test assertion failed or exception occurred => killed!
-                if (not m_timeout) and m_rc == 1:
+                # Count timeouts and non-zero exits (assertion fail, import/collection/runtime error) as killed
+                if m_timeout or m_rc != 0:
                     killed += 1
             result.mutants_killed = killed
             if result.mutants_total > 0:

@@ -11,6 +11,7 @@ import json
 import math
 import numbers
 import os
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -18,7 +19,7 @@ from typing import Any
 import yaml
 from tqdm import tqdm
 
-from scripts.prompts import apply_granite_chat_template, build_messages
+from scripts.prompts import apply_granite_chat_template, build_messages, load_dotenv
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -72,7 +73,7 @@ def append_jsonl(output_path: Path, rows: list[dict[str, Any]]) -> None:
 
 
 def _sanitize_existing_jsonl(output_path: Path) -> None:
-    """Drop any torn/corrupt lines and ensure trailing newline before resuming."""
+    """Drop torn/corrupt lines, deduplicate IDs atomically, and ensure trailing newline."""
     if not output_path.exists():
         return
     raw_text = output_path.read_text(encoding="utf-8")
@@ -80,27 +81,120 @@ def _sanitize_existing_jsonl(output_path: Path) -> None:
         return
 
     valid_rows: list[dict[str, Any]] = []
-    had_corrupt_or_blank = False
+    seen_ids: set[str] = set()
+    needs_rewrite = False
     for line in raw_text.splitlines():
         stripped = line.strip()
         if not stripped:
-            had_corrupt_or_blank = True
+            needs_rewrite = True
             continue
         try:
             row = json.loads(stripped)
         except json.JSONDecodeError:
-            had_corrupt_or_blank = True
+            needs_rewrite = True
             continue
-        if isinstance(row, dict):
-            valid_rows.append(row)
-        else:
-            had_corrupt_or_blank = True
+        if not isinstance(row, dict):
+            needs_rewrite = True
+            continue
+        row_id = row.get("id")
+        if row_id is not None:
+            id_key = str(row_id)
+            if id_key in seen_ids:
+                needs_rewrite = True
+                continue
+            seen_ids.add(id_key)
+        valid_rows.append(row)
 
-    if had_corrupt_or_blank or not raw_text.endswith("\n"):
-        with output_path.open("w", encoding="utf-8") as fh:
-            for row in valid_rows:
-                fh.write(json.dumps(row, ensure_ascii=False) + "\n")
-            fh.flush()
+    if needs_rewrite or not raw_text.endswith("\n"):
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp_name = tempfile.mkstemp(
+            dir=output_path.parent,
+            prefix=f".{output_path.name}.",
+            suffix=".tmp",
+        )
+        tmp_path = Path(tmp_name)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                for row in valid_rows:
+                    fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+                fh.flush()
+                os.fsync(fh.fileno())
+            os.replace(tmp_path, output_path)
+        except BaseException:
+            tmp_path.unlink(missing_ok=True)
+            raise
+
+
+def _normalize_token_ids(source: Any) -> list[int]:
+    """Normalize an int, 0-d scalar/tensor, or iterable of token IDs into `list[int]`."""
+    if source is None or isinstance(source, bool):
+        return []
+    if isinstance(source, numbers.Integral):
+        return [int(source)]
+    if getattr(source, "ndim", None) == 0 and callable(getattr(source, "item", None)):
+        scalar = source.item()
+        return [] if scalar is None or isinstance(scalar, bool) else [int(scalar)]
+    try:
+        items = list(source)
+    except TypeError:
+        if callable(getattr(source, "item", None)):
+            scalar = source.item()
+            items = [] if scalar is None or isinstance(scalar, bool) else [int(scalar)]
+        else:
+            items = [int(source)]
+
+    result: list[int] = []
+    for tok_id in items:
+        if tok_id is None or isinstance(tok_id, bool):
+            continue
+        if callable(getattr(tok_id, "item", None)) and getattr(tok_id, "ndim", 0) == 0:
+            scalar_item = tok_id.item()
+            if scalar_item is None or isinstance(scalar_item, bool):
+                continue
+            result.append(int(scalar_item))
+        else:
+            result.append(int(tok_id))
+    return result
+
+
+def build_inference_messages(
+    rec: dict[str, Any],
+    few_shot: bool = False,
+    max_problem_summary_chars: int = 300,
+) -> list[dict[str, str]]:
+    """Build chat messages for inference, reusing zero-shot `rec['messages']` when valid."""
+    raw_messages = rec.get("messages")
+    if (
+        not few_shot
+        and isinstance(raw_messages, list)
+        and raw_messages
+        and all(
+            isinstance(m, dict)
+            and isinstance(m.get("role"), str)
+            and isinstance(m.get("content"), str)
+            for m in raw_messages
+        )
+    ):
+        last_role = raw_messages[-1]["role"]
+        if last_role == "assistant" and len(raw_messages) >= 2:
+            return [
+                {"role": m["role"], "content": m["content"]}
+                for m in raw_messages[:-1]
+            ]
+        if last_role == "user":
+            return [
+                {"role": m["role"], "content": m["content"]}
+                for m in raw_messages
+            ]
+
+    return build_messages(
+        solution_code=rec["solution"],
+        reference_test=None,
+        target_symbols=rec.get("target_symbols"),
+        problem_summary=rec.get("problem_summary"),
+        few_shot=few_shot,
+        max_problem_summary_chars=max_problem_summary_chars,
+    )
 
 
 def build_generation_kwargs(
@@ -108,17 +202,24 @@ def build_generation_kwargs(
     tokenizer: Any,
     max_new_tokens: int,
     repetition_penalty: float = 1.0,
+    temperature: float = 0.0,
 ) -> dict[str, Any]:
-    """Build `model.generate` kwargs with merged EOS IDs and optional repetition penalty."""
+    """Build `model.generate` kwargs with merged EOS IDs, temperature, and repetition penalty."""
     penalty = float(repetition_penalty)
     if not math.isfinite(penalty) or penalty <= 0:
         raise ValueError(f"repetition_penalty must be > 0, got {repetition_penalty}")
 
+    temp = float(temperature)
+    if not math.isfinite(temp) or temp < 0.0:
+        raise ValueError(f"temperature must be >= 0, got {temperature}")
+
     kwargs: dict[str, Any] = {
         "max_new_tokens": int(max_new_tokens),
-        "do_sample": False,
+        "do_sample": temp > 0.0,
         "pad_token_id": getattr(tokenizer, "pad_token_id", None),
     }
+    if temp > 0.0:
+        kwargs["temperature"] = temp
     if penalty != 1.0:
         kwargs["repetition_penalty"] = penalty
 
@@ -128,32 +229,7 @@ def build_generation_kwargs(
     merged_eos: list[int] = []
     seen_eos: set[int] = set()
     for source in (model_eos, tok_eos):
-        if source is None or isinstance(source, bool):
-            continue
-        if isinstance(source, numbers.Integral):
-            items: list[Any] = [int(source)]
-        elif getattr(source, "ndim", None) == 0 and callable(getattr(source, "item", None)):
-            scalar = source.item()
-            items = [] if scalar is None or isinstance(scalar, bool) else [int(scalar)]
-        else:
-            try:
-                items = list(source)
-            except TypeError:
-                if callable(getattr(source, "item", None)):
-                    scalar = source.item()
-                    items = [] if scalar is None or isinstance(scalar, bool) else [int(scalar)]
-                else:
-                    items = [int(source)]
-        for tok_id in items:
-            if tok_id is None or isinstance(tok_id, bool):
-                continue
-            if callable(getattr(tok_id, "item", None)) and getattr(tok_id, "ndim", 0) == 0:
-                scalar_item = tok_id.item()
-                if scalar_item is None or isinstance(scalar_item, bool):
-                    continue
-                int_id = int(scalar_item)
-            else:
-                int_id = int(tok_id)
+        for int_id in _normalize_token_ids(source):
             if int_id not in seen_eos:
                 seen_eos.add(int_id)
                 merged_eos.append(int_id)
@@ -166,13 +242,41 @@ def build_generation_kwargs(
     return kwargs
 
 
+def count_generated_tokens(
+    gen_tokens: Any,
+    eos_token_ids: int | list[int] | None,
+    pad_token_id: int | None,
+) -> int:
+    """Count generated tokens up to and including the first EOS token ID."""
+    if hasattr(gen_tokens, "tolist"):
+        raw_tokens = gen_tokens.tolist()
+    else:
+        raw_tokens = list(gen_tokens)
+    if isinstance(raw_tokens, numbers.Integral):
+        tokens = [int(raw_tokens)]
+    else:
+        tokens = [
+            int(tok.item()) if callable(getattr(tok, "item", None)) else int(tok)
+            for tok in raw_tokens
+        ]
+
+    eos_set = set(_normalize_token_ids(eos_token_ids))
+    for idx, tok in enumerate(tokens):
+        if tok in eos_set:
+            return idx + 1
+
+    if pad_token_id is not None:
+        pad_id = int(pad_token_id)
+        return sum(1 for tok in tokens if tok != pad_id)
+    return len(tokens)
+
+
 def decode_generated_tokens(
     tokenizer: Any,
     gen_tokens: Any,
     enable_thinking: bool = False,
 ) -> str:
     """Decode generated token IDs while preserving `<think>` / `</think>` delimiters."""
-    _ = enable_thinking
     try:
         text = tokenizer.decode(gen_tokens, skip_special_tokens=False)
     except TypeError:
@@ -190,6 +294,10 @@ def decode_generated_tokens(
     )
     for tok in non_thinking_specials:
         text = text.replace(tok, "")
+
+    if enable_thinking and not text.lstrip().lower().startswith("<think>"):
+        text = "<think>\n" + text
+
     return text
 
 
@@ -239,6 +347,12 @@ def main() -> None:
         help="Override generation.repetition_penalty from config.yaml.",
     )
     parser.add_argument(
+        "--temperature",
+        type=float,
+        default=None,
+        help="Override generation.temperature from config.yaml.",
+    )
+    parser.add_argument(
         "--limit",
         type=int,
         default=None,
@@ -251,18 +365,24 @@ def main() -> None:
     )
     args = parser.parse_args()
 
+    load_dotenv()
+
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    seed = int(cfg.get("project", {}).get("seed", 42))
     model_id = cfg["model"]["base_model_id"]
+    ds_cfg = cfg.get("dataset", {})
+    max_problem_summary_chars = int(ds_cfg.get("max_problem_summary_chars", 300))
     gen_cfg = cfg["generation"]
-    batch_size = args.batch_size if args.batch_size is not None else gen_cfg["batch_size"]
+    batch_size = args.batch_size if args.batch_size is not None else int(gen_cfg["batch_size"])
     max_new_tokens = (
         args.max_new_tokens
         if args.max_new_tokens is not None
-        else gen_cfg["max_new_tokens"]
+        else int(gen_cfg["max_new_tokens"])
     )
+    thinking_max_new_tokens = int(gen_cfg.get("thinking_max_new_tokens", 2048))
     if args.enable_thinking and args.max_new_tokens is None:
         # Allow headroom for thinking tokens plus the pytest code
-        max_new_tokens = max(max_new_tokens, 2048)
+        max_new_tokens = max(max_new_tokens, thinking_max_new_tokens)
     repetition_penalty = (
         args.repetition_penalty
         if args.repetition_penalty is not None
@@ -272,8 +392,16 @@ def main() -> None:
         raise ValueError(
             f"repetition_penalty must be > 0, got {repetition_penalty}"
         )
+    temperature = (
+        args.temperature
+        if args.temperature is not None
+        else float(gen_cfg.get("temperature", 0.0))
+    )
+    if not math.isfinite(temperature) or temperature < 0.0:
+        raise ValueError(f"temperature must be >= 0, got {temperature}")
+    load_in_4bit = bool(gen_cfg.get("load_in_4bit", True))
 
-    test_records = load_jsonl(Path(cfg["dataset"]["test_file"]))
+    test_records = load_jsonl(Path(ds_cfg["test_file"]))
     if args.limit is not None:
         test_records = test_records[: args.limit]
 
@@ -291,12 +419,15 @@ def main() -> None:
             return
     else:
         remaining_records = test_records
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text("", encoding="utf-8")
 
     import torch
     from peft import PeftModel
-    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, set_seed
+
+    set_seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
 
     use_bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
     compute_dtype = torch.bfloat16 if use_bf16 else torch.float16
@@ -305,7 +436,8 @@ def main() -> None:
     print(
         f"Loading {model_id} | adapter={args.adapter_dir} | "
         f"few_shot={args.few_shot} | thinking={args.enable_thinking} | "
-        f"repetition_penalty={repetition_penalty}"
+        f"temperature={temperature} | repetition_penalty={repetition_penalty} | "
+        f"load_in_4bit={load_in_4bit}"
     )
 
     tokenizer_source = str(args.adapter_dir) if args.adapter_dir else model_id
@@ -313,32 +445,31 @@ def main() -> None:
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "left"
+    tokenizer.truncation_side = "left"
 
-    quant_config = BitsAndBytesConfig(
-        load_in_4bit=True,
-        bnb_4bit_quant_type="nf4",
-        bnb_4bit_use_double_quant=True,
-        bnb_4bit_compute_dtype=compute_dtype,
-    )
-    model = AutoModelForCausalLM.from_pretrained(
-        model_id,
-        quantization_config=quant_config,
-        torch_dtype=compute_dtype,
-        device_map="auto",
-        token=hf_token,
-    )
+    model_kwargs: dict[str, Any] = {
+        "torch_dtype": compute_dtype,
+        "device_map": "auto",
+        "token": hf_token,
+    }
+    if load_in_4bit:
+        model_kwargs["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_use_double_quant=True,
+            bnb_4bit_compute_dtype=compute_dtype,
+        )
+    model = AutoModelForCausalLM.from_pretrained(model_id, **model_kwargs)
     if args.adapter_dir is not None:
         model = PeftModel.from_pretrained(model, str(args.adapter_dir))
     model.eval()
 
     prompts: list[str] = []
     for rec in remaining_records:
-        messages = build_messages(
-            solution_code=rec["solution"],
-            reference_test=None,
-            target_symbols=rec.get("target_symbols"),
-            problem_summary=rec.get("problem_summary"),
+        messages = build_inference_messages(
+            rec,
             few_shot=args.few_shot,
+            max_problem_summary_chars=max_problem_summary_chars,
         )
         prompts.append(
             apply_granite_chat_template(
@@ -354,8 +485,13 @@ def main() -> None:
         tokenizer=tokenizer,
         max_new_tokens=max_new_tokens,
         repetition_penalty=repetition_penalty,
+        temperature=temperature,
     )
     total_written = 0
+
+    if not args.resume:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text("", encoding="utf-8")
 
     with torch.inference_mode():
         for start in tqdm(
@@ -384,7 +520,11 @@ def main() -> None:
                 text = decode_generated_tokens(
                     tokenizer, gen_tokens, enable_thinking=args.enable_thinking
                 )
-                non_pad = int((gen_tokens != tokenizer.pad_token_id).sum().item())
+                gen_token_count = count_generated_tokens(
+                    gen_tokens,
+                    eos_token_ids=gen_kwargs.get("eos_token_id"),
+                    pad_token_id=getattr(tokenizer, "pad_token_id", None),
+                )
                 batch_rows.append(
                     {
                         "id": rec["id"],
@@ -393,7 +533,10 @@ def main() -> None:
                         "reference_test": rec.get("reference_test", ""),
                         "prediction": text,
                         "latency_sec": per_item_latency,
-                        "generated_tokens": non_pad,
+                        "batch_latency_sec": round(batch_elapsed, 3),
+                        "batch_size": len(batch_records),
+                        "generated_tokens": gen_token_count,
+                        "enable_thinking": bool(args.enable_thinking),
                     }
                 )
 

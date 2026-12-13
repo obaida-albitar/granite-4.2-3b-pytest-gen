@@ -6,7 +6,6 @@ project:
 
 model:
   base_model_id: "ibm-granite/granite-4.2-3b"
-  # Replace <your-hf-username> before pushing to Hugging Face Hub
   hub_model_id: "obaida-albitar/granite-4.2-3b-pytest-gen"
   # Train in non-thinking mode for fast, direct runnable pytest output in CI/IDEs
   train_enable_thinking: false
@@ -19,11 +18,16 @@ dataset:
   train_size: 2000
   val_size: 150
   test_size: 150
+  # Streaming & worker settings
+  max_candidates: 40000
+  shuffle_buffer_size: 5000
+  workers: 6
   # Verification gates (only high-quality, executable pytest suites enter our dataset)
   min_line_coverage: 85.0
   min_test_functions: 3
   max_solution_chars: 3500
   max_test_chars: 4500
+  max_problem_summary_chars: 300
   pytest_timeout_sec: 5
   # Output paths
   processed_dir: "data/processed"
@@ -56,14 +60,44 @@ training:
   save_total_limit: 2
   gradient_checkpointing: true
   use_4bit_qlora: true
+  optim: "paged_adamw_8bit"
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: true
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_loss"
+  packing: false
+  report_to: "none"
 
 generation:
   max_new_tokens: 1024
+  thinking_max_new_tokens: 2048
   temperature: 0.0  # Greedy deterministic decoding for reproducible benchmarks
   repetition_penalty: 1.05  # Mild repetition penalty to prevent greedy token loops
   batch_size: 4
+  load_in_4bit: true
 
 evaluation:
   results_dir: "results"
+  summary_file: "results/benchmark_summary.md"
   pytest_timeout_sec: 5
+  mutation_timeout_sec: 4
   max_mutants_per_problem: 5
+  max_workers: 4
+
+export:
+  adapter_dir: "outputs/granite-4.2-3b-pytest-lora/final_adapter"
+  benchmark_md: "results/benchmark_summary.md"
+  hub_private: false
+  merge_dtype: "bfloat16"
+  ignore_patterns:
+    - "training_args.bin"
+
+colab:
+  gpu: "L4"
+  session_prefix: "granite-pytest"
+  request_timeout_sec: 120
+  # Keep false for fully headless runs; set true only when interactive Drive OAuth is available
+  enable_drive_mount: false
+  drive_backup_dir: "/content/drive/MyDrive/granite-4.2-3b-pytest-gen/checkpoints"
+  smoke_max_steps: 10
+  smoke_eval_limit: 5

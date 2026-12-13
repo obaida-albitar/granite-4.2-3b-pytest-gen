@@ -93,10 +93,10 @@ validation loss 0.2366. The smoke check verifies Python syntax and test presence
   - `results/benchmark_summary.md`
   - Updated `PROGRESS.md` + Git commit
 
-On 2026-12-10 all three base `ibm-granite/granite-4.2-3b` baselines (150 test examples each) completed on Colab `L4` and were evaluated locally:
-- `base_zeroshot`: `76.7%` syntax valid, `16.0%` pass rate, `11.7%` e2e mutation kill (`17.59s` latency, `802.1` avg tokens).
-- `base_fewshot`: Strongest base configuration with `94.7%` syntax validity, `26.7%` pass rate, and `19.7%` e2e mutation kill (`14.87s` latency, `564.0` avg tokens), as the single in-context example stabilized `pytest` formatting.
-- `base_thinking`: Improved pass rate over zero-shot (`21.3%` vs `16.0%`), but spent an average of `1756.7` tokens (`36.56s` latency) on `<think>` reasoning: `82/150` (`54.7%`) hit the `max_new_tokens=2048` cap (`55` of which failed syntax), and `57/150` (`38.0%`) were syntax-invalid overall (`62.0%` syntax valid), yielding `11.9%` e2e mutation kill. This strongly motivates non-thinking completion-only QLoRA fine-tuning in Phase 4.
+On 2026-12-10 all three base `ibm-granite/granite-4.2-3b` baselines (150 test examples each) completed on Colab `L4` and were re-evaluated locally under the strengthened AST safety gate, thinking-mode `<think>` extraction, and corrected mutation scoring (`129` mutable examples):
+- `base_zeroshot`: `76.7%` syntax valid (`115/150`), `16.0%` pass rate (`24/150`), `14.4%` e2e mutation kill (`14.42%` macro; `17.59s` latency, `802.1` avg tokens).
+- `base_fewshot`: Strongest base configuration with `94.7%` syntax validity (`142/150`), `26.7%` pass rate (`40/150`), and `23.5%` e2e mutation kill (`23.53%` macro; `14.87s` latency, `564.0` avg tokens), as the single in-context example stabilized `pytest` formatting.
+- `base_thinking`: Spent an average of `1756.7` tokens (`36.56s` latency) on `<think>` reasoning: `82/150` (`54.7%`) hit the `max_new_tokens=2048` cap (`75` of which failed syntax under thinking-mode stripping), and `77/150` (`51.3%`) were syntax-invalid overall (`48.7%` syntax valid, `73/150`, with `55` empty after stripping unclosed `<think>` traces), yielding `17.3%` pass rate (`26/150`), `17.0%` line/branch cov (`98.26%` line cov on passing suites), and `11.9%` e2e mutation kill (`11.91%` macro; `85.37%` on passing suites). This strongly motivates non-thinking completion-only QLoRA fine-tuning in Phase 4.
 
 ### Phase 4: Full QLoRA Fine-Tune + Local Evaluation
 - **Status:** `[x]` Completed 2026-12-11.
@@ -117,7 +117,8 @@ On 2026-12-10 all three base `ibm-granite/granite-4.2-3b` baselines (150 test ex
 
 On 2026-12-11 full 2-epoch QLoRA fine-tuning and zero-shot test prediction generation completed on Colab `L4` and were evaluated locally across all 150 test examples:
 - **Training (`outputs/granite-4.2-3b-pytest-lora/training_metrics.json`):** `NVIDIA L4` (`torch.bfloat16`), `2,000` train / `150` val examples, `2.0` epochs / `250` steps, `elapsed_sec=3998.8s`, `train_loss=0.1840`, best `eval_loss=0.2122` at step 100 (`0.2143` at step 250). Note: `colab drivemount` exited 0 with `ValueError: mount failed`, so training checkpoints, 150 test predictions, adapter weights, and loss curve ran locally on the VM and downloaded cleanly.
-- **Local Evaluation (`finetuned_lora`):** `96.0%` syntax valid (`144/150`), `96.0%` `imports_solution`, **`34.7%` pass rate** (+8.0 pp over `base_fewshot`, +18.7 pp over `base_zeroshot`), `34.3%` line cov (`99.05%` on passing suites), `33.8%` branch cov, **`21.8%` e2e mutation kill** (`76.26%` on passing suites), `21.62s` avg latency, `395.9` avg generated tokens.
+- **Local Evaluation (`finetuned_lora`):** `96.0%` syntax valid (`144/150`), `96.0%` `imports_solution`, **`34.0%` pass rate** (`51/150`; +7.3 pp over `base_fewshot`, +18.0 pp over `base_zeroshot`), `33.7%` line cov (`33.67%` all; `99.03%` on passing suites), `33.1%` branch cov (`33.14%`), **`26.3%` e2e mutation kill** (`26.29%` macro across `129` mutable problems; `82.72%` on passing suites), `21.62s` avg latency, `395.9` avg generated tokens.
+- **Re-evaluation & AST Gate Note (`reference_gold` & `kodcode_f22f746ed098`):** Under the strengthened AST safety gate, fixed thinking-mode `<think>` stripping, and updated mutation scoring (excluding `21` unmutable problems where `solution_mutants == 0`, removing `ast.Mult -> ast.FloorDiv` swaps, and counting mutant timeouts/import errors as kills), `reference_gold` scores `100.0%` syntax valid, **`99.3%` pass rate** (`149/150`), `99.0%` line cov (`99.05%`), `97.7%` branch cov (`97.72%`), and **`87.8%` e2e mutation kill** (`87.78%` macro; `88.46%` on passing suites). Example `kodcode_f22f746ed098` (`dynamic_import`, which uses `importlib` + `write_text` in `reference_test` and `import os` + `open` in `finetuned_lora`, `base_zeroshot`, and `base_fewshot`) is legitimately rejected by the AST safety gate.
 
 ### Phase 5: Hugging Face Hub Publish, Optional GGUF (`Q4_K_M`), & Portfolio Polish
 - **Status:** `[ ]`
@@ -166,11 +167,11 @@ On 2026-12-11 full 2-epoch QLoRA fine-tuning and zero-shot test prediction gener
 ### Benchmark Comparison
 | Model / Run | Syntax Valid | Pass Rate | Line Cov (All) | Branch Cov (All) | Mutation Kill (All) | Avg Latency | Avg Tokens |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `reference_gold` | 100.0% | 100.0% | 99.7% | 98.4% | 74.6% | — | — |
-| `base_zeroshot` | 76.7% | 16.0% | 16.0% | 15.7% | 11.7% | 17.59s | 802.1 |
-| `base_fewshot` | 94.7% | 26.7% | 26.6% | 26.5% | 19.7% | 14.87s | 564.0 |
-| `base_thinking` | 62.0% | 21.3% | 21.0% | 20.8% | 11.9% | 36.56s | 1756.7 |
-| `finetuned_lora` | 96.0% | 34.7% | 34.3% | 33.8% | 21.8% | 21.62s | 395.9 |
+| `reference_gold` | 100.0% | 99.3% | 99.0% | 97.7% | 87.8% | — | — |
+| `base_zeroshot` | 76.7% | 16.0% | 16.0% | 15.7% | 14.4% | 17.59s | 802.1 |
+| `base_fewshot` | 94.7% | 26.7% | 26.6% | 26.5% | 23.5% | 14.87s | 564.0 |
+| `base_thinking` | 48.7% | 17.3% | 17.0% | 17.0% | 11.9% | 36.56s | 1756.7 |
+| `finetuned_lora` | 96.0% | 34.0% | 33.7% | 33.1% | 26.3% | 21.62s | 395.9 |
 
 ---
 

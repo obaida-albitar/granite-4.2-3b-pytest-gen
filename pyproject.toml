@@ -1,0 +1,18 @@
+[project]
+name = "granite-4.2-3b-pytest-gen"
+version = "0.1.0"
+description = "QLoRA fine-tuning and execution-based evaluation for IBM Granite 4.2 3B pytest generation"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+branch = true
+source = ["scripts"]
+
+[tool.coverage.report]
+show_missing = true
