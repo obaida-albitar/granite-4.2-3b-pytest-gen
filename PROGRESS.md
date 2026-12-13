@@ -121,10 +121,10 @@ On 2026-12-11 full 2-epoch QLoRA fine-tuning and zero-shot test prediction gener
 - **Re-evaluation & AST Gate Note (`reference_gold` & `kodcode_f22f746ed098`):** Under the strengthened AST safety gate, fixed thinking-mode `<think>` stripping, and updated mutation scoring (excluding `21` unmutable problems where `solution_mutants == 0`, removing `ast.Mult -> ast.FloorDiv` swaps, and counting mutant timeouts/import errors as kills), `reference_gold` scores `100.0%` syntax valid, **`99.3%` pass rate** (`149/150`), `99.0%` line cov (`99.05%`), `97.7%` branch cov (`97.72%`), and **`87.8%` e2e mutation kill** (`87.78%` macro; `88.46%` on passing suites). Example `kodcode_f22f746ed098` (`dynamic_import`, which uses `importlib` + `write_text` in `reference_test` and `import os` + `open` in `finetuned_lora`, `base_zeroshot`, and `base_fewshot`) is legitimately rejected by the AST safety gate.
 
 ### Phase 5: Hugging Face Hub Publish, Optional GGUF (`Q4_K_M`), & Portfolio Polish
-- **Status:** `[ ]`
-- **Where / Time / Cost:** Local CPU (+ optional Colab/local GGUF merge) | ~10–15 min | `~0–2` Colab units
+- **Status:** `[x]` Completed 2026-12-13 (adapter + Model Card published; GGUF merge remains optional).
+- **Where / Time / Cost:** Local CPU | ~1 min | `0.00` Colab units
 - **Commands:**
-  1. **Primary (Publish LoRA adapter + Model Card first):**
+  1. **Primary (Publish LoRA adapter + Model Card — completed):**
      ```bash
      .venv/bin/python -m scripts.export_model --push
      ```
@@ -133,10 +133,10 @@ On 2026-12-11 full 2-epoch QLoRA fine-tuning and zero-shot test prediction gener
      .venv/bin/python -m scripts.export_model --merge-local-dir outputs/granite-4.2-3b-pytest-merged
      # Convert merged safetensors to Q4_K_M GGUF via llama.cpp convert_hf_to_gguf.py + llama-quantize
      ```
-  3. **Portfolio Finalization:** Update `README.md` with real benchmark table & loss chart, then commit and tag.
-- **Required Output Artifacts:**
-  - Live Hugging Face adapter repo: `https://huggingface.co/obaida-albitar/granite-4.2-3b-pytest-gen`
-  - Updated `README.md` & final Git commit/tag
+  3. **Portfolio Finalization:** Updated `README.md` with verified benchmark table, live Hugging Face link, and training loss curve, then committed.
+- **Completed Output Artifacts:**
+  - Live Hugging Face adapter repo: `https://huggingface.co/obaida-albitar/granite-4.2-3b-pytest-gen` (6 files uploaded; `training_args.bin` excluded)
+  - Updated `README.md`, `PROGRESS.md`, `results/training_loss_curve.png`, & final Git commit
   - Optional: local `Q4_K_M` `.gguf` verified in LM Studio / Ollama
 
 ---
@@ -154,7 +154,7 @@ On 2026-12-11 full 2-epoch QLoRA fine-tuning and zero-shot test prediction gener
 | Phase 4 (`train` — OAuth-blocked attempts) | 2026-12-11 | Colab `L4` | `191.87` | `188.46` | `3.41` | `0` | Two OAuth-blocked attempts stopped cleanly (`colab drivemount` requires human TTY/10-min window). |
 | Phase 4 (`train` — completed) | 2026-12-11 | Colab `L4` | `188.46` | `183.63` | `4.83` | `0` | Full 2-epoch QLoRA training (`3998.8s`) + 150 zero-shot test predictions + adapter/metrics download; `0` active sessions confirmed. |
 | Post-Audit (`infer-zeroshot`: `base_zeroshot` + `finetuned_lora`) | 2026-12-13 | Colab `L4` | `183.63` | `178.96` | `4.67` | `0` | Unattended zero-shot re-inference (`enable_drive_mount: false`, 0 browser prompts) using existing `final_adapter` with exact train/eval prompt parity + `truncation_side="left"`; `0` active sessions confirmed. |
-| Phase 5 (Publish / Optional GGUF) | — | Local / Optional | — | — | — | — | Pending |
+| Phase 5 (Publish to HF Hub & Polish) | 2026-12-13 | Local CPU | `178.96` | `178.96` | `0.00` | `0` | Published LoRA adapter + Model Card (6 files, `training_args.bin` excluded) to `https://huggingface.co/obaida-albitar/granite-4.2-3b-pytest-gen`. |
 
 ---
 
@@ -194,9 +194,8 @@ Run these checks at the start of any new conversation before continuing:
    - Phase 2 complete -> `results/smoke_preds.jsonl`
    - Phase 3 complete -> `results/base_{zeroshot,fewshot,thinking}.jsonl` and `results/base_*_metrics.json`
    - Phase 4 complete -> `outputs/granite-4.2-3b-pytest-lora/final_adapter/`, `training_metrics.json`, `training_loss_curve.png`, `results/finetuned_lora.jsonl`
-4. **Resume at Phase 5** (Publish / Optional GGUF) by exporting and pushing the LoRA adapter + Model Card to Hugging Face Hub, optionally merging 16-bit weights for GGUF (`Q4_K_M`), and updating `README.md`:
+   - Phase 5 complete -> Live Hugging Face repo `https://huggingface.co/obaida-albitar/granite-4.2-3b-pytest-gen`, `results/training_loss_curve.png`, updated `README.md`
+4. **Optional Follow-Up (16-bit Merge & GGUF `Q4_K_M`):**
    ```bash
-   .venv/bin/python -m scripts.export_model --push
-   # Optional 16-bit local merge before GGUF Q4_K_M conversion:
-   # .venv/bin/python -m scripts.export_model --merge-local-dir outputs/granite-4.2-3b-pytest-merged
+   .venv/bin/python -m scripts.export_model --merge-local-dir outputs/granite-4.2-3b-pytest-merged
    ```

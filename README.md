@@ -2,6 +2,8 @@
 
 Fine-tuning **IBM Granite 4.2 3B** (`ibm-granite/granite-4.2-3b`, Apache 2.0) with 4-bit NF4 QLoRA on Google Colab to specialize a compact, locally deployable model in generating runnable, high-coverage Python `pytest` test suites.
 
+- **Published LoRA Adapter & Model Card:** [obaida-albitar/granite-4.2-3b-pytest-gen](https://huggingface.co/obaida-albitar/granite-4.2-3b-pytest-gen)
+
 ## Why This Project?
 General small models often generate unit tests that look plausible on screen but fail to run, miss imports, skip boundary cases, or contain hallucinated assertions. This repository tackles that end-to-end as a measurable ML + Software Engineering workflow:
 
@@ -149,6 +151,9 @@ This writes per-example metrics to `results/*_metrics.json` and generates a clea
 | `base_fewshot` | 94.7% | 27.3% | 27.2% | 27.1% | 23.5% | 14.87s | 564.0 |
 | `base_thinking` | 48.7% | 17.3% | 17.0% | 17.0% | 11.9% | 36.56s | 1756.7 |
 | `finetuned_lora` | 94.7% | 32.7% | 32.4% | 31.9% | 25.6% | 22.21s | 395.8 |
+
+### Training & Validation Loss Curve
+![Granite 4.2 3B QLoRA Training Loss Curve](results/training_loss_curve.png)
 
 ## License
 - **Code & Fine-Tuned Adapter:** Apache 2.0 (matching `ibm-granite/granite-4.2-3b`).
